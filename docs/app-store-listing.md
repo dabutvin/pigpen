@@ -5,7 +5,10 @@ transcription rather than composition. The live listing is the source of truth: 
 changed in App Store Connect, the change is copied back here, not the other way round. Each field fits its limit as written — the limits are
 noted so an edit here knows what it is editing against. Screenshots come from the **App Store
 Assets** workflow ([app-store-assets.md](app-store-assets.md)); the URLs and the checklist
-that goes with all of this are in the README under *Before a submission*.
+that goes with all of this are in the README under *Before a submission*. Once it is pasted
+in, the **App Store Listing Check** workflow (Actions tab, `Tools/check_listing.py`) reads the
+version back out of App Store Connect in every language and fails on anything missing or over
+its limit — read-only, so it is safe to run as often as you like before submitting.
 
 ## App Information
 
