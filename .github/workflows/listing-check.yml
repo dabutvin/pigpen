@@ -1,0 +1,48 @@
+name: App Store Listing Check
+
+# Reads a version's listing back out of App Store Connect — every language's version
+# page, the app's name and subtitle, and the purchase's name and description — prints
+# it, and checks each field against the store's limits and the game's languages. It
+# only reads: nothing in App Store Connect is changed. Run it from the Actions tab
+# before pressing Submit for Review; a red run lists what is missing or too long.
+#
+# It also runs on a pull request that changes it, so a change to the check is tried
+# against the live listing before it lands. The version defaults to the one
+# project.yml is building.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to check (defaults to MARKETING_VERSION in project.yml)
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - '.github/workflows/listing-check.yml'
+      - 'Tools/check_listing.py'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check App Store listing
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check the listing
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_API_KEY_CONTENT }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [ -z "$VERSION" ]; then
+            VERSION=$(sed -n 's/^ *MARKETING_VERSION: *"\{0,1\}\([0-9.]*\)"\{0,1\}.*/\1/p' project.yml | head -1)
+          fi
+          echo "Checking version $VERSION"
+          Tools/check_listing.py --version "$VERSION"
