@@ -209,11 +209,9 @@ jobs:
           capture 77 dressed_board -dressed-board
           capture 79 dressed_title -dressed-title
 
-          # What the landmark at the foot of a trail has been keeping count of. Two shots,
-          # because the panel has two quite different things to be: the meadow, which enough
-          # people have played for it to say how a player compares, and the mountain, which
-          # almost nobody has climbed and which therefore shows a record and nothing beside it.
-          # The second is the common case and will be for years. Numbered past the postcard,
+          # What the landmark at the foot of a trail has been keeping count of, on the meadow
+          # and on the mountain further up. Both have had enough players behind them to say
+          # how a player compares since the December 2026 table. Numbered past the postcard,
           # which took 99 and 100 while this branch was open.
           capture 101 record -record
           capture 103 peak_record -peak-record

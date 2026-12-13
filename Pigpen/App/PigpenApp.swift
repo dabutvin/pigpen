@@ -391,10 +391,9 @@ struct PigpenApp: App {
             // photographed with the second card on it.
             WorldMapView(progress: .withARecordWorthReading(), showsRecord: true)
         case .peakRecord:
-            // The same panel on a world almost nobody has climbed, which is every world but
-            // the meadow and will be for years: the player's own record, and one line saying
-            // why there is nothing beside it. The quiet case is the common one, so it is worth
-            // a shot of its own rather than being left to be imagined.
+            // The same panel further up the trail. It was once the quiet case, a world too few
+            // players had climbed to compare against; since the December 2026 table the
+            // mountain has a field of its own, so this is the panel on a world past the first.
             WorldMapView(
                 world: .emberpeak,
                 progress: .partWayThrough(world: .emberpeak),
