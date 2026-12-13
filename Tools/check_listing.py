@@ -99,15 +99,31 @@ class Report:
 
 
 def check_version(api: AppStoreConnect, app_id: str, version_string: str, report: Report) -> None:
-    versions = all_pages(
-        api,
-        f"/v1/apps/{app_id}/appStoreVersions",
-        {"filter[versionString]": version_string, "filter[platform]": "IOS"},
-    )
-    if not versions:
-        report.problem(f"no iOS version {version_string} in App Store Connect")
+    # Every version, matched here rather than by the API's filter, so a version entered as
+    # "1.6" still matches 1.6.0 and a miss can say what is there instead.
+    versions = all_pages(api, f"/v1/apps/{app_id}/appStoreVersions")
+
+    def same(a: str, b: str) -> bool:
+        def parts(text: str) -> list[int]:
+            numbers = [int(p) if p.isdigit() else -1 for p in text.split(".")]
+            while numbers and numbers[-1] == 0:
+                numbers.pop()
+            return numbers
+        return parts(a) == parts(b)
+
+    matches = [
+        v for v in versions
+        if same(v["attributes"].get("versionString", ""), version_string)
+        and v["attributes"].get("platform", "IOS") == "IOS"
+    ]
+    if not matches:
+        found = ", ".join(
+            f"{v['attributes'].get('versionString')} ({v['attributes'].get('appStoreState') or v['attributes'].get('appVersionState')})"
+            for v in versions[:8]
+        ) or "none"
+        report.problem(f"no iOS version {version_string} in App Store Connect; it has: {found}")
         return
-    version = versions[0]
+    version = matches[0]
     state = version["attributes"].get("appStoreState") or version["attributes"].get("appVersionState")
     print(f"\n== Version {version_string} ({state}) ==")
 
