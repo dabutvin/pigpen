@@ -23,10 +23,11 @@ struct PuzzleView: View {
     /// fencing even if the animals were never released. Meadow levels leave this unset —
     /// a trail stop starts from bare mud every time.
     private let onLeave: ((PuzzleGame, Stopwatch?) -> Void)?
-    /// Writes the postcard a held pen is shared from — the day's board in emoji, with the
-    /// stars, the clock and the run of days over it — given the wall that held and how long
-    /// it took. Only a daily hands one in: a day is the same board for everybody, which is
-    /// what makes it worth sending, and a trail stop is nobody else's morning.
+    /// Writes the postcard a held pen is shared from — the day's board as it opened, with
+    /// the stars, the score, the clock and the run of days over it — given the wall that
+    /// held and how long it took. Only a daily hands one in: a day is the same board for
+    /// everybody, which is what makes it worth sending, and a trail stop is nobody else's
+    /// morning.
     private let postcard: ((Set<GridPoint>, TimeInterval?) -> DailyPostcard?)?
     /// What that way back is called, and the glyph it wears. The meadow's is Continue with
     /// a signpost, because the trail is waiting; a day's is Done with a seal, because the
@@ -103,8 +104,15 @@ struct PuzzleView: View {
     /// Whether the pen has held at any point on this board, so that leaving is counted as
     /// giving up only when there was nothing to give up on.
     @State private var hasHeld = false
-    /// The postcard being held up to share, while its sheet is over the board.
-    @State private var sharing: DailyPostcard?
+    /// The postcard a held day's card sends when *Share your score* is pressed: written as
+    /// the pen holds, so the button can hand it straight to the share sheet with nothing in
+    /// between, and torn up the moment the player goes back out to build.
+    @State private var shareable: DailyPostcard?
+    /// Whether the gate opens the moment the screen is up, with the card brought straight up
+    /// rather than at the end of the lap of honour. Only a screenshot run asks for it: the
+    /// card a held pen comes up with is otherwise behind a celebration on a clock, and a
+    /// photograph of that is a photograph of whenever the runner got round to it.
+    private let opensOnTheVerdict: Bool
 
     /// - Parameter clock: A stopwatch for a board that is being timed, and nothing at all
     ///   for one that is not. A clock handed in already stopped — `Stopwatch.showing(_:)` —
@@ -150,6 +158,9 @@ struct PuzzleView: View {
 
     /// Opens the screen on a puzzle already in progress, which is how the previews and the
     /// screenshot runs show a field with fencing on it.
+    ///
+    /// - Parameter opensOnTheVerdict: Lets the animals go as the screen comes up and brings
+    ///   the verdict card straight up, which is how a screenshot run photographs it.
     init(
         game: PuzzleGame,
         clock: Stopwatch? = nil,
@@ -165,8 +176,10 @@ struct PuzzleView: View {
         wardrobe: PigWardrobe = .shared,
         onPenned: ((PenVerdict, TimeInterval, Set<GridPoint>) -> Void)? = nil,
         onLeave: ((PuzzleGame, Stopwatch?) -> Void)? = nil,
-        postcard: ((Set<GridPoint>, TimeInterval?) -> DailyPostcard?)? = nil
+        postcard: ((Set<GridPoint>, TimeInterval?) -> DailyPostcard?)? = nil,
+        opensOnTheVerdict: Bool = false
     ) {
+        self.opensOnTheVerdict = opensOnTheVerdict
         self.onPenned = onPenned
         self.onLeave = onLeave
         self.postcard = postcard
@@ -237,12 +250,9 @@ struct PuzzleView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) { clockFace }
         }
-        .sheet(item: $sharing) { card in
-            DailyPostcardView(postcard: card)
-                .presentationDragIndicator(.visible)
-        }
         .onAppear {
             clock?.start()
+            if opensOnTheVerdict { game.openTheGate() }
             if let trail {
                 Analytics.record(.levelOpened(level, world: trail.world, stop: trail.stop))
             }
@@ -782,15 +792,21 @@ struct PuzzleView: View {
         } else {
             VStack(spacing: 10) {
                 // Everything that keeps the player on this board stands together on the
-                // line above the way out: build it again, go back out for more ground,
-                // tell somebody. Three of those will not always fit a phone's width with
-                // their glyphs on, so the glyphs come off before the line breaks in two —
-                // a row of three words reads as three things to do, where a row and a half
-                // reads as a list with an odd one at the end of it.
+                // line above the way out: build it again, or go back out for more ground.
+                // At the largest text sizes the glyphs come off before the line breaks in
+                // two, since a row of words reads as things to do and a stack reads as a
+                // list.
                 ViewThatFits(in: .horizontal) {
                     staying
                     staying.labelStyle(.titleOnly)
                     stayingStacked
+                }
+
+                // Telling somebody, on a board somebody else is playing too: one press
+                // straight to the share sheet, the width of the card and in clay so it is
+                // not mistaken for the way on.
+                if let shareable {
+                    share(shareable)
                 }
 
                 // Somewhere to carry on to, when the board has somewhere: the card's main
@@ -846,36 +862,24 @@ struct PuzzleView: View {
         .buttonStyle(.bordered)
     }
 
-    /// The ways to stay: start the field again, go back out for more ground, and tell
-    /// somebody. *Go bigger* is gone on a pen the map has nothing above, and *Share* only
-    /// stands on a board somebody else is playing too — so this row is three buttons on a
-    /// day still worth bettering, and two on a trail stop or a day that cannot be bettered.
+    /// The ways to stay: start the field again, and go back out for more ground. *Go
+    /// bigger* is gone on a pen the map has nothing above, which leaves *Start over* alone.
     private var staying: some View {
         HStack(spacing: 10) {
             startOver.buttonStyle(.bordered)
             if !game.isPenAsGoodAsItGets {
                 goBigger.buttonStyle(.bordered)
             }
-            if postcard != nil {
-                share.buttonStyle(.bordered)
-            }
         }
     }
 
-    /// The same three where one line will not hold them even in words alone, which is the
-    /// largest text sizes: the two that are about this board on one line, and the one that
-    /// is about somebody else under them.
+    /// The same two where one line will not hold them even in words alone, which is the
+    /// largest text sizes.
     private var stayingStacked: some View {
         VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                startOver.buttonStyle(.bordered)
-                if !game.isPenAsGoodAsItGets {
-                    goBigger.buttonStyle(.bordered)
-                }
-            }
-
-            if postcard != nil {
-                share.buttonStyle(.bordered)
+            startOver.buttonStyle(.bordered)
+            if !game.isPenAsGoodAsItGets {
+                goBigger.buttonStyle(.bordered)
             }
         }
     }
@@ -902,20 +906,29 @@ struct PuzzleView: View {
         }
     }
 
-    /// The way a held day leaves the phone: a postcard with the day's own board painted on
-    /// it, held up on a sheet before it goes so the fencing can be kept off it or put on.
-    /// The wall the animals were let loose in is the wall on the card, and the clock as it
-    /// stood when the pen held is the time on it.
-    private var share: some View {
-        Button {
-            guard let card = postcard?(game.fences, heldIn) else { return }
-            Haptics.tap(.light)
-            Sounds.play(.press)
-            Analytics.record(.dailyPostcardOpened)
-            sharing = card
-        } label: {
-            Label("Share", systemImage: "square.and.arrow.up")
+    /// The way a held day leaves the phone: one press, and the share sheet is up with the
+    /// postcard in it — the day's board as it opened, the stars, the score and the clock as
+    /// it stood when the pen held, the run of days, and the link that opens the same board.
+    ///
+    /// The fencing stays off the card. Whoever it goes to gets the same field to try, and a
+    /// wall drawn on the picture would be the answer handed over with the question; the
+    /// stars and the score say how well it went without saying how.
+    private func share(_ card: DailyPostcard) -> some View {
+        ShareLink(
+            item: PostcardPicture(postcard: card, showsFencing: false, outfit: wardrobe.outfit),
+            message: Text(card.caption),
+            preview: SharePreview(card.title)
+        ) {
+            Label("Share your score", systemImage: "square.and.arrow.up")
+                .frame(maxWidth: .infinity)
         }
+        .buttonStyle(.borderedProminent)
+        .tint(GamePalette.clay)
+        .simultaneousGesture(TapGesture().onEnded {
+            Haptics.tap(.medium)
+            Sounds.play(.press)
+            Analytics.record(.dailyShared(fencing: false))
+        })
     }
 
     /// Who got out, which on a boss map may be one of the two rather than both.
@@ -1160,6 +1173,7 @@ struct PuzzleView: View {
             // The tiles snap back rather than animating, so nothing is seen trotting home
             // from the edge of the map; only the fading back in is played.
             celebration = nil
+            shareable = nil
             sendHome()
             withAnimation(.easeOut(duration: 0.25)) {
                 showsVerdict = false
@@ -1216,6 +1230,9 @@ struct PuzzleView: View {
             // Told to whoever is keeping score before any of the celebrating, so a player
             // who leaves the moment the pen holds still keeps the stars for it.
             onPenned?(verdict, took, game.fences)
+            // Written after the day is recorded, so the run of days on the card counts
+            // this one.
+            shareable = postcard?(game.fences, heldIn)
             // Whatever a cancelled escape walk left behind, the board about to be
             // celebrated on has every animal home and in plain view: a mark left past the
             // rim would otherwise stand outside the pen, and one left faded out would run
@@ -1232,12 +1249,13 @@ struct PuzzleView: View {
     /// hopping to stop and then comes up through the last of the confetti.
     ///
     /// A player who would rather the board kept still gets the beat of nothing the pen's
-    /// wash used to have to itself, and no confetti.
+    /// wash used to have to itself, and no confetti — and so does a screenshot run that
+    /// opened on the verdict, which wants the card and not the party.
     ///
     /// The verdict picks the tune: a pen that only held gets two notes, and the best pen
     /// there is gets the whole rainbow, so the ear knows before the card comes up.
     private func celebrate(_ verdict: PenVerdict) async {
-        guard !reduceMotion else {
+        guard !reduceMotion, !opensOnTheVerdict else {
             guard await Task.pausing(for: .milliseconds(350)) else { return }
             reveal()
             Haptics.buzz(.success)

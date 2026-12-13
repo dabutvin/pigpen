@@ -10,14 +10,15 @@ import Foundation
 /// went out and it was legible rather than lovely — the board every player is handed that
 /// morning is a drawn thing, and a card that stands for it should be a drawn thing too.
 ///
-/// The fencing goes on the card, and there is a switch for taking it off. Everybody is
-/// handed the same board on a given day — the water, the pig, whatever is lying on the mud —
-/// so the wall is the only part of the card that belongs to whoever built it, and a card
-/// without it is a picture of somebody else's morning. It goes on.
+/// The fencing stays off the card. Everybody is handed the same board on a given day — the
+/// water, the pig, whatever is lying on the mud — and the card is mostly sent to somebody
+/// who has not had their go yet, so it shows the board as it opened and none of the answer
+/// to it. What says how well the day went is the stars, the score, the clock and the run of
+/// days, which give away how good the pen was without giving away where it stood.
 ///
-/// Switching it off leaves the board as it opened, which is the card for the friend who has
-/// not had their go yet: the same ground everybody else got that morning and none of the
-/// answer to it.
+/// The card used to carry the wall, held up on a sheet with a switch for taking it off.
+/// Sending it was two presses and a decision, and almost nobody got to the end of that: the
+/// card now goes in one press, straight from the held day's own card to the share sheet.
 struct DailyPostcard: Identifiable, Sendable {
     let date: DailyDate
     let level: PuzzleLevel

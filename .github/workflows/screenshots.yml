@@ -28,7 +28,11 @@ jobs:
   screenshots:
     name: Capture App Screenshots
     runs-on: macos-26
-    timeout-minutes: 30
+    # Room for a slow runner: waking the two simulators alone has taken fourteen
+    # minutes, and a whole run has come in at 27 and then at 29 and a half with
+    # every shot still to be taken, which left a thirty-minute limit cutting the
+    # tablet off mid-gallery.
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
@@ -96,7 +100,7 @@ jobs:
           # `-woods-map`, `-woods-rationed`, `-wait-offer`, `-peak-map`, `-city-map`, `-puzzle`, `-beaten`,
           # `-orchard`, `-sour`, `-boss`, `-truffles`, `-embers`, `-pies`, `-tutorial`, `-daily`,
           # `-archive`, `-title`, `-title-fresh`, `-settings`, `-reminder`, `-toll`, `-barn-map`,
-          # `-barn`, `-dressed-board`, `-dressed-title`, `-postcard`, `-record` and
+          # `-barn`, `-dressed-board`, `-dressed-title`, `-daily-held`, `-postcard`, `-record` and
           # `-peak-record` are launch arguments the app understands, so the universe map,
           # every world's trail, the boards, the practice pen, the daily puzzle and its
           # archive, the settings sheet, the offer of a daily reminder, the card over a
@@ -179,10 +183,10 @@ jobs:
           # boss's price. Numbered high for the same reason as the shot above it.
           capture 71 toll -toll
 
-          # The card a held day is sent as, held up the way it is held up before it goes —
-          # the one screen in the game that is also a picture somebody else receives, so it
-          # is worth looking at every time it changes. Numbered past the tablet's shots so
-          # nothing already in the gallery moves.
+          # The card a held day is sent as, exactly as it goes — the one screen in the game
+          # that is also a picture somebody else receives, so it is worth looking at every
+          # time it changes. Numbered past the tablet's shots so nothing already in the
+          # gallery moves.
           capture 99 postcard -postcard
 
           # The thicket's trail as a player who has not paid finds it the day after their
@@ -213,6 +217,11 @@ jobs:
           # which took 99 and 100 while this branch was open.
           capture 101 record -record
           capture 103 peak_record -peak-record
+
+          # A held day's own card, opened on a pen that held and could still be bigger:
+          # the most that card ever has to fit, with *Share your score* among it. Numbered
+          # past every shot already in the gallery, with room left for an open branch's.
+          capture 113 daily_held -daily-held
 
           # The cut scenes are not photographed here. There are a hundred and fourteen
           # shots across the game's thirty-six films, every one of them stopped on a clock
