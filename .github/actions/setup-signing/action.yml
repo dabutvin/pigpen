@@ -119,6 +119,21 @@ runs:
           *) echo "::warning::Profile '$PROFILE_NAME' covers $PROFILE_APP_ID, which does not match $BUNDLE_ID." ;;
         esac
 
+        # A stored certificate and its profile last a year and nothing renews them, so
+        # say so in the month before every build starts failing at signing.
+        DAYS_LEFT=$(python3 -c '
+        import datetime, plistlib, sys
+        with open(sys.argv[1], "rb") as handle:
+            expiry = plistlib.load(handle)["ExpirationDate"]
+        now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+        print((expiry - now).days)' "$WORK/profile.plist" 2>/dev/null || true)
+        if [ -n "$DAYS_LEFT" ] && [ "$DAYS_LEFT" -lt 30 ]; then
+          MESSAGE="The signing profile '$PROFILE_NAME' expires in $DAYS_LEFT day(s), on $PROFILE_EXPIRY. Renew it: Actions → Signing Setup → create (see \"One stored certificate\" in README.md)."
+          echo "::warning::$MESSAGE"
+          echo "### Signing expires soon" >> "$GITHUB_STEP_SUMMARY"
+          echo "$MESSAGE" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
         # Xcode 16 moved the profile directory; write to both so either location works.
         for DIR in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" \
                    "$HOME/Library/MobileDevice/Provisioning Profiles"; do
