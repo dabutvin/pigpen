@@ -28,7 +28,11 @@ jobs:
   screenshots:
     name: Capture App Screenshots
     runs-on: macos-26
-    timeout-minutes: 30
+    # Room for a slow runner: waking the two simulators alone has taken fourteen
+    # minutes, and a whole run has come in at 27 and then at 29 and a half with
+    # every shot still to be taken, which left a thirty-minute limit cutting the
+    # tablet off mid-gallery.
+    timeout-minutes: 40
 
     steps:
       - name: Checkout
