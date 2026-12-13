@@ -14,14 +14,15 @@ import UniformTypeIdentifiers
 ///
 /// It is laid out to be *rendered*: handed to `ImageRenderer`, it comes out a picture a chat
 /// can carry. So it is always exactly `width` across, on screen as well as in the picture —
-/// the card held up before it goes is the card that goes, down to the pixel — and everything
+/// a card photographed on a screen is the card that goes, down to the pixel — and everything
 /// on it is measured in points off that rather than left to the room it is given.
 struct DailyPostcardCard: View {
     let postcard: DailyPostcard
-    /// Whether the wall is standing on the board. On is the pen that was built, which is the
-    /// whole of what a card has to say; off is the day as everybody was handed it that
-    /// morning, which is the card for somebody who has not played yet.
-    var showsFencing = true
+    /// Whether the wall is standing on the board. Off is the day as everybody was handed it
+    /// that morning, which is the card that goes: it is mostly sent to somebody who has not
+    /// played yet, and a wall on it would be the answer handed over with the question. On is
+    /// the pen that was built, kept for a preview and a test that the wall can be drawn.
+    var showsFencing = false
     /// What the pig has on. Handed in rather than asked of the wardrobe here, so a preview
     /// can dress her without a choice saved on the machine it is running on.
     var outfit: PigOutfit = .asSheComes
@@ -79,9 +80,9 @@ struct DailyPostcardCard: View {
     }
 
     /// The wall as the card draws it: standing on the board, or not on it at all. The whole
-    /// of the promise the switch makes lives on this line and the one under it, which is why
-    /// both are out here in the open where a test can read them — nothing on a phone reports
-    /// a card that quietly handed over the answer.
+    /// of the promise that the card gives nothing away lives on this line and the one under
+    /// it, which is why both are out here in the open where a test can read them — nothing on
+    /// a phone reports a card that quietly handed over the answer.
     var wallDrawn: Set<GridPoint> { showsFencing ? postcard.fences : [] }
     /// The ground that wall holds, washed gold the way the field washes it.
     var groundHeld: Set<GridPoint> { showsFencing ? postcard.pen : [] }
@@ -274,8 +275,8 @@ struct DailyPostcardCard: View {
 /// The card as a picture, which is the thing a share sheet actually carries: a PNG, handed
 /// over as one to anything that will take an image.
 ///
-/// What is kept here is the card rather than the paint. Painting it was done up front — on
-/// the way in and again each time the fencing switch moved — and the button that shares it
+/// What is kept here is the card rather than the paint. Painting it was once done up front —
+/// on the way in and again each time a fencing switch moved — and the button that shared it
 /// had to wait on that: a thousand pixels across, three times over, drawn on the main thread
 /// while somebody was looking at the screen. A runner photographed the screen mid-paint and
 /// caught *Share the card* sitting there pale and dead, which is what a phone would do too
@@ -337,7 +338,7 @@ struct CouldNotPaint: Error {}
         VStack(spacing: 20) {
             if let card {
                 DailyPostcardCard(postcard: card, outfit: .baseballCap)
-                DailyPostcardCard(postcard: card, showsFencing: false)
+                DailyPostcardCard(postcard: card, showsFencing: true)
             }
         }
         .frame(maxWidth: DailyPostcardCard.width)

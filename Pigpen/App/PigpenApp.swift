@@ -213,6 +213,7 @@ struct PigpenApp: App {
         case cityMap = "-city-map"
         case tutorial = "-tutorial"
         case daily = "-daily"
+        case dailyHeld = "-daily-held"
         case postcard = "-postcard"
         case archive = "-archive"
         case settings = "-settings"
@@ -519,14 +520,44 @@ struct PigpenApp: App {
                     progress: DailyProgress(store: RememberedDailyRecords())
                 )
             }
+        case .dailyHeld:
+            // The same day with a pen that held and could still be bigger, opened on the
+            // card it comes up with — the busiest that card gets: *Start over* and *Go
+            // bigger*, *Share your score* under them, the trail to carry on to, and
+            // yesterday's board beside *Done*. Nothing is recorded anywhere: the day's
+            // record is a closure that does nothing.
+            if let day = DailyAlmanac.level(on: Self.photographed) {
+                PuzzleView(
+                    game: .aDayHeld(day),
+                    clock: .showing(134),
+                    wayOutTitle: String(localized: "Done"),
+                    wayOutImage: "checkmark.seal.fill",
+                    onward: WayOnward(
+                        title: String(localized: "Continue \(GameWorld.mudlarkMeadow.name)")
+                    ) {},
+                    aside: WayOnward(title: String(localized: "Yesterday's puzzle")) {},
+                    onPenned: { _, _, _ in },
+                    postcard: { fences, seconds in
+                        DailyPostcard(
+                            date: Self.photographed,
+                            level: day,
+                            fences: fences,
+                            seconds: seconds,
+                            streak: 6
+                        )
+                    },
+                    opensOnTheVerdict: true
+                )
+            } else {
+                NoPuzzleView(date: Self.photographed)
+            }
         case .postcard:
-            // The card a held day is sent as, held up the way it is held up before it goes.
+            // The picture a held day is sent as, exactly as it goes: the board as it opened,
+            // with no wall on it, since it goes to people who have still to play the day.
             // The best pen the day has in it, so the card is photographed carrying everything
-            // it can carry — the wall standing on gold ground, three stars drifting through
-            // the spectrum, a gold tally, a clock and a run of days — and the pig in a cap,
-            // since what she has on goes on the card twice and that is worth being able to
-            // see. The fencing is on because the switch comes up on; a shot of the card with
-            // it off is a shot of the board, which `-daily` already takes.
+            // it can carry — three stars drifting through the spectrum, a gold tally, a clock
+            // and a run of days — and the pig in a cap, since what she has on goes on the
+            // card twice and that is worth being able to see.
             if let day = DailyAlmanac.level(on: Self.photographed),
                let card = DailyPostcard(
                    date: Self.photographed,
@@ -535,7 +566,24 @@ struct PigpenApp: App {
                    seconds: 134,
                    streak: 6
                ) {
-                DailyPostcardView(postcard: card, wardrobe: .remembering(.baseballCap))
+                ZStack {
+                    // The cream page the card used to be held up on before it went, so the
+                    // shot is the card and not the card against whatever is behind it.
+                    LinearGradient(
+                        colors: [GamePalette.mudLit, GamePalette.mud],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .ignoresSafeArea()
+
+                    ScrollView {
+                        DailyPostcardCard(postcard: card, outfit: .baseballCap)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 24)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                }
+                .staysInDaylight()
             } else {
                 NoPuzzleView(date: Self.photographed)
             }

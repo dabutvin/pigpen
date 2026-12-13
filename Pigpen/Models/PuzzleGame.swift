@@ -490,9 +490,9 @@ extension PuzzleGame {
 
     /// The same day with a wall that closes round the pig and is still not the best the map
     /// has in it: two stars for fifteen tiles and an apple, with a piece left over and ground
-    /// left to take. It is the board the verdict card has the most to fit on — *Start over*,
-    /// *Go bigger* and *Share* over the way out — so it is the one to look at when that row
-    /// of buttons changes.
+    /// left to take. It is the board the verdict card has the most to fit on — *Start over*
+    /// and *Go bigger*, *Share your score* under them, and the ways on under that — so it is
+    /// the one `-daily-held` photographs, and the one to look at when those buttons change.
     static func aDayHeld(_ level: PuzzleLevel) -> PuzzleGame {
         let game = PuzzleGame(level: level)
         game.build("""
