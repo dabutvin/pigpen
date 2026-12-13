@@ -425,9 +425,12 @@ def command_list(api: AppStoreConnect, args: argparse.Namespace) -> None:
     print(f"\nApp Store profiles ({len(profiles)}):")
     for profile in profiles:
         attributes = profile["attributes"]
+        # Other apps on the same team sign with these certificates too, so a
+        # certificate is only safe to revoke once no profile here names it.
+        signed_with = ", ".join(profile_certificate_ids(api, profile["id"])) or "no certificate"
         print(
             f"  {attributes.get('name')}  {attributes.get('profileState')}"
-            f"  expires {attributes.get('expirationDate')}"
+            f"  expires {attributes.get('expirationDate')}  signed with {signed_with}"
         )
     print(
         "\nA certificate is only usable by CI if you still hold its private key, "
