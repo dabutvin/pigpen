@@ -27,7 +27,8 @@ struct ReminderPromptView: View {
     /// Taken when the player says yes. Raising the phone's prompt is the caller's to do,
     /// since it is the caller that holds the book of days the fortnight is planned against.
     var onAccept: () -> Void
-    /// Taken when the player waves it away, so the offer is marked as made either way.
+    /// Taken when the player waves it away on *Not now* or the cross. A sheet swiped away
+    /// presses neither, so the caller watches for that on the sheet's own dismissal.
     var onDecline: () -> Void
 
     var body: some View {

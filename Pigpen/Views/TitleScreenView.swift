@@ -67,6 +67,9 @@ struct TitleScreenView: View {
     /// What that offer is being made over while it is up. Only ever the run of days from this
     /// screen; held as a value because the sheet is written for either.
     @State private var offerAbout: ReminderOffer = .theStreak
+    /// Whether that offer has been answered on one of its buttons. A sheet can be swiped away
+    /// too, which presses neither, and this is how the way out knows to count that itself.
+    @State private var hasAnsweredTheOffer = false
     /// The free game's clock. Read here so the reminder about the next level is laid down
     /// beside the mornings every time they are — and handed in so a preview or a screenshot
     /// can stand the title up over a clock held in memory.
@@ -224,15 +227,16 @@ struct TitleScreenView: View {
             )
                 .onAppear { Analytics.record(.settingsOpened) }
         }
-        .sheet(isPresented: $isOfferingReminders) {
+        .sheet(isPresented: $isOfferingReminders, onDismiss: {
+            // Swiped away is a *Not now* said without the button, and is counted as one.
+            guard !hasAnsweredTheOffer else { return }
+            Analytics.record(.reminderAnswered(about: offerAbout.kind, taken: false))
+        }) {
             ReminderPromptView(
                 time: reminder.time,
                 about: offerAbout,
                 onAccept: {
-                    // The offer is marked as made whichever way it goes, so the sheet is
-                    // never put up twice — the phone's own prompt follows from here, and
-                    // that one a phone only ever shows once anyway.
-                    reminder.markOffered(offerAbout)
+                    hasAnsweredTheOffer = true
                     Task {
                         // Counted on what `turnOn` gives back rather than on the tap, so the
                         // phone's answer is counted beside the player's. A yes the phone then
@@ -249,11 +253,15 @@ struct TitleScreenView: View {
                     }
                 },
                 onDecline: {
-                    reminder.markOffered(offerAbout)
+                    hasAnsweredTheOffer = true
                     Analytics.record(.reminderAnswered(about: offerAbout.kind, taken: false))
                 }
             )
             .onAppear {
+                // Marked as made when it goes up rather than when a button is pressed, so it
+                // is never put up twice: a sheet swiped away, or a game closed with the sheet
+                // still up, presses nothing, and used to bring the offer back.
+                reminder.markOffered(offerAbout)
                 asks.note(.reminder)
                 Analytics.record(.reminderOffered(about: offerAbout))
             }
@@ -389,6 +397,7 @@ struct TitleScreenView: View {
               !showsSettings, playDestination == nil, playingDaily == nil, !isArchiveOpen
         else { return }
         offerAbout = .theStreak
+        hasAnsweredTheOffer = false
         isOfferingReminders = true
     }
 

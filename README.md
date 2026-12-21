@@ -1196,7 +1196,8 @@ because the player said it could.
   and a run of days to lose, and the offer can say what it is. It used to go up after the
   first, in the same few minutes as the store's offer and the rating prompt, and about five
   in six players said *Not now*. *Not now* asks the phone nothing, schedules nothing, and is
-  never put up a second time.
+  never put up a second time. Swiping the sheet away is a *Not now* too, and is counted as
+  one: the offer is marked as made the moment it goes up, not when a button is pressed.
 - **It keeps clear of the game's other asks.** The store's offer, the reminder's and Apple's
   rating prompt are written into one ledger (`AskLedger`) as they are made, and the reminder's
   offer and the rating prompt wait for a sitting with nothing else asked in it and an hour
