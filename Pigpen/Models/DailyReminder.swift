@@ -449,8 +449,8 @@ final class DailyReminder {
         await replan(today: today, progress: progress, nextLevel: nextLevel)
     }
 
-    /// Notes that the offer has been put up, so it is never put up twice. Called whether
-    /// the player took it or waved it away — this records the asking, not the answer.
+    /// Notes that the offer has been put up, so it is never put up twice. Called as the sheet
+    /// goes up, whatever the player then does — this records the asking, not the answer.
     func markOffered() {
         guard !hasBeenOffered else { return }
         hasBeenOffered = true
