@@ -1753,11 +1753,16 @@ never in its own words.
   asked before the game has drawn twice.
 - **Never twice about one version, and never inside four months.** Apple allows three a year and
   counts them itself; this is the game keeping well inside that rather than spending the
-  allowance on somebody who has already said their piece. The asking is written down *before*
-  the prompt is raised, because the phone may well show nothing — the allowance is spent, or
-  Apple simply decides not to — and says nothing either way. A game that waited to hear back
-  before writing anything down would ask again on the next high point, and the one after that,
-  on the strength of never having seen a thing.
+  allowance on somebody who has already said their piece. The asking is written down once Apple
+  has been asked, whatever comes of it, because the phone may well show nothing — the allowance
+  is spent, or Apple simply decides not to — and says nothing either way. A game that waited to
+  hear back before writing anything down would ask again on the next high point, and the one
+  after that, on the strength of never having seen a thing. Only an ask with no window to be
+  made in, on a phone still drawing the screen, is not one: that moment is kept for next time.
+- **But once, sooner, on a week of mornings.** About half of the asks went out within a day of
+  a player's first launch, so the players who stayed had nearly all been asked before they had
+  much to say, and then left alone for four months. A run of seven days or more may ask again
+  after six weeks instead — still on a newer version, and one time only for any player.
 - **Never over anything.** It happens on the title screen at rest, with the board finished and
   the map behind them — never over a puzzle, a film, the archive or the settings sheet, and
   never over the one sheet that offers the morning reminder, which is a question the game gets
