@@ -115,13 +115,13 @@ Sign-in required: **off** — there is no account in the game. Notes, as pasted:
 > credentials to give. Every world is in the build.
 >
 > The free part is the first world (Mudlark Meadow, nine puzzles and its boss), today's
-> daily puzzle, and one new level a day in every world after the first — a level opened
-> starts a 24-hour clock on the next. One non-consumable purchase, The Full Game
+> and yesterday's daily puzzles, and one new level a day in every world after the first — a
+> level opened starts a 24-hour clock on the next. One non-consumable purchase, The Full Game
 > (com.pigpen.app.fullgame), removes the wait — every level in every world at once — and
-> opens every past day in the archive.
+> opens every earlier day in the archive.
 >
 > The quickest way to the purchase sheet on a fresh install: press Archive on the title
-> screen, then tap any day but today. (It is also raised by tapping a level still on its
+> screen, then tap any day before yesterday. (It is also raised by tapping a level still on its
 > 24-hour clock up a world's trail, and by tapping a world on the universe map the trail
 > has not yet reached — but the universe map only opens once the meadow's boss is beaten.)
 >

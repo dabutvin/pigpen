@@ -51,6 +51,23 @@ enum DailyAlmanac {
         date <= today && holdsAPuzzle(on: date)
     }
 
+    /// Whether a day is part of the full game, and this player has not bought it.
+    ///
+    /// Today and yesterday are everybody's. Today is the board the whole game turns up for,
+    /// and yesterday is the way into the days behind it: a player asked to pay for the
+    /// archive has been able to play a day out of it first. Every day before those two is
+    /// what the purchase opens.
+    ///
+    /// Only a day that could be played at all is ever behind the wall. Tomorrow is shut for
+    /// everybody, bought or not, and a day the book does not have is nothing to sell — so
+    /// `isOpen(_:today:)` still answers first, and this never says yes where it says no.
+    ///
+    /// - Parameter today: The day the screen asking is standing on, rather than the phone's
+    ///   own, so that a calendar left open over midnight keeps to the days it has drawn.
+    static func isBehindTheWall(_ date: DailyDate, today: DailyDate, isUnlocked: Bool) -> Bool {
+        !isUnlocked && date < today.dayBefore && isOpen(date, today: today)
+    }
+
     /// The puzzle for a day, built from the line the almanac keeps it on.
     ///
     /// A malformed line is a mistake in generated source rather than anything a player can

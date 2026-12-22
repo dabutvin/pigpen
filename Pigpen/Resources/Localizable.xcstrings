@@ -7094,6 +7094,29 @@
         }
       }
     },
+    "Play every past daily puzzle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play every past daily puzzle"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Играй во все прошлые головоломки дня"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiel alle vergangenen Tagesrätsel"
+          }
+        }
+      }
+    },
     "Play today's puzzle.": {
       "extractionState": "manual",
       "localizations": {
@@ -8819,25 +8842,25 @@
         }
       }
     },
-    "The meadow and today's daily puzzle are free, and every world past the meadow opens a level a day. Unlock all of them at once, and the whole archive — once, for good.": {
+    "The meadow and the daily puzzles for today and yesterday are free, and every world past the meadow opens a level a day. Unlock all of them at once, and the whole archive — once, for good.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The meadow and today's daily puzzle are free, and every world past the meadow opens a level a day. Unlock all of them at once, and the whole archive — once, for good."
+            "value": "The meadow and the daily puzzles for today and yesterday are free, and every world past the meadow opens a level a day. Unlock all of them at once, and the whole archive — once, for good."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Луг и сегодняшняя головоломка дня бесплатны, а в каждом мире за лугом открывается по уровню в день. Открой их все сразу и весь архив в придачу — один раз и навсегда."
+            "value": "Луг и головоломки дня за сегодня и вчера бесплатны, а в каждом мире за лугом открывается по уровню в день. Открой их все сразу и весь архив в придачу — один раз и навсегда."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Wiese und das heutige Tagesrätsel sind kostenlos, und jede Welt hinter der Wiese öffnet eine Ebene pro Tag. Schalte alle auf einmal frei, dazu das ganze Archiv — einmal, für immer."
+            "value": "Die Wiese und die Tagesrätsel von heute und gestern sind kostenlos, und jede Welt hinter der Wiese öffnet eine Ebene pro Tag. Schalte alle auf einmal frei, dazu das ganze Archiv — einmal, für immer."
           }
         }
       }
@@ -9574,6 +9597,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeit auf der Uhr, %@"
+          }
+        }
+      }
+    },
+    "Today's and yesterday's puzzles are free. The full game opens the rest.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's and yesterday's puzzles are free. The full game opens the rest."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сегодняшняя и вчерашняя головоломки бесплатны. Полная версия открывает остальные."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Rätsel von heute und gestern sind kostenlos. Die Vollversion öffnet den Rest."
           }
         }
       }
