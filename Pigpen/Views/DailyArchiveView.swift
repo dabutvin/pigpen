@@ -282,12 +282,20 @@ struct DailyArchiveView: View {
     /// What the calendar is for, said once at the bottom rather than on every square. A
     /// player who has not bought the game is told which days are theirs instead, since no
     /// square says so and the only other way to find out is to tap one and be asked to pay.
+    ///
+    /// Dark on the cream the month's name stands on, rather than pale on the meadow: a month
+    /// ends wherever it ends, and as often as not that puts this line over the trees.
     private var footnote: some View {
         footnoteWords
-            .font(.system(size: 11, weight: .semibold))
-            .foregroundStyle(GamePalette.cream.opacity(0.75))
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(GamePalette.post)
             .multilineTextAlignment(.center)
-            .shadow(color: .black.opacity(0.4), radius: 2, y: 1)
+            .padding(.vertical, 8)
+            .padding(.horizontal, 14)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(GamePalette.cream.opacity(0.95))
+            )
             .padding(.top, 6)
             .padding(.horizontal, 12)
     }
