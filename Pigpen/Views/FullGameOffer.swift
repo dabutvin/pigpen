@@ -8,7 +8,7 @@ enum FullGameOfferSource: String {
     /// A level on a world's trail that the free game has not handed over yet — the next one
     /// past the meadow, with the day's wait still on it.
     case trail
-    /// A day out of the archive that is not today.
+    /// A day out of the archive from before yesterday.
     case archive
     /// The upgrade card behind the gear.
     case settings
@@ -19,9 +19,10 @@ enum FullGameOfferSource: String {
 ///
 /// One sheet, raised from all four places the wall stands: a locked world on the map, a level
 /// still waiting on the free game's clock up a trail, a shut day in the archive, and the card in
-/// settings. It says the same thing in each, because the purchase is the same purchase — the
-/// meadow and the day are free, the worlds past the meadow come a level a day, and this opens
-/// the whole map at once and the rest of the book of days, once, for good.
+/// settings. It sells the same thing in each, because the purchase is the same purchase — the
+/// meadow, today and yesterday are free, the worlds past the meadow come a level a day, and
+/// this opens the whole map at once and the rest of the book of days, once, for good. What
+/// changes is what it leads with: a player who tapped a shut day is told about the days first.
 ///
 /// It closes itself the moment the game is unlocked, whichever way that happened: the player
 /// bought it here, restored it here, or an approval the store was waiting on came through while
@@ -177,8 +178,13 @@ struct FullGameOffer: View {
     /// of warmth about exploring every market, which said in prose what the first perk says in
     /// a line, under a title that had already named the thing — so the reader met the offer
     /// three times before reaching the price. The days are named as the past, because that is
-    /// what is actually behind the wall — today's board is free and always will be, and calling
-    /// the archive "every day" invited the reading that a daily is what is being sold.
+    /// what is actually behind the wall — today's board is free and always will be, and
+    /// yesterday's with it, and calling the archive "every day" invited the reading that a daily
+    /// is what is being sold.
+    ///
+    /// The levels come first everywhere but the archive. A player who has just tapped a day in
+    /// March wants to know about March, and used to have to read past a paragraph on the
+    /// universe to find it.
     ///
     /// The last perk is the absence of a thing, which is worth as much room as the two
     /// presences above it: a one-off purchase in a game with no advertising in it is a
@@ -186,16 +192,13 @@ struct FullGameOffer: View {
     /// the difference from inside a paywall unless it is said.
     @ViewBuilder
     private var pitch: some View {
-        perk(
-            icon: "globe.americas.fill",
-            title: String(localized: "Every level, right away"),
-            detail: everyLevel
-        )
-        perk(
-            icon: "calendar",
-            title: String(localized: "Every daily puzzle"),
-            detail: String(localized: "Get access to every daily puzzle including all past puzzles.")
-        )
+        if source == .archive {
+            daysPerk
+            levelsPerk
+        } else {
+            levelsPerk
+            daysPerk
+        }
         perk(
             icon: "hand.raised.slash.fill",
             title: String(localized: "Never any ads"),
@@ -203,15 +206,34 @@ struct FullGameOffer: View {
         )
     }
 
-    /// What the sheet is called. At the wait up a trail it says when the next level opens
-    /// before it says anything about money, so the wall reads as progress — the next level is
-    /// coming — with the purchase as the way to skip the wait rather than the only way on.
+    private var levelsPerk: some View {
+        perk(
+            icon: "globe.americas.fill",
+            title: String(localized: "Every level, right away"),
+            detail: everyLevel
+        )
+    }
+
+    private var daysPerk: some View {
+        perk(
+            icon: "calendar",
+            title: String(localized: "Every daily puzzle"),
+            detail: String(localized: "Get access to every daily puzzle including all past puzzles.")
+        )
+    }
+
+    /// What the sheet is called. In the archive it names the days, which are what the player
+    /// just reached for; the button under it still says what is being bought. At the wait up a
+    /// trail it says when the next level opens before it says anything about money, so the wall
+    /// reads as progress — the next level is coming — with the purchase as the way to skip the
+    /// wait rather than the only way on.
     private var headline: String {
         if let wait { return String(localized: "Next level in \(wait.spoken)") }
+        if source == .archive { return String(localized: "Play every past daily puzzle") }
         return String(localized: "Unlock the full game")
     }
 
-    /// What the first perk says. The free game already reaches every world, one level a day,
+    /// What the levels perk says. The free game already reaches every world, one level a day,
     /// so what the money buys there is the waiting taken away — and a player who has just been
     /// told how long the wait is, in the title, has the way round it said back to them.
     private var everyLevel: String {

@@ -99,7 +99,7 @@ jobs:
           # the same board rather than two rolls of the dice. `-universe`, `-map`,
           # `-woods-map`, `-woods-rationed`, `-wait-offer`, `-peak-map`, `-city-map`, `-puzzle`, `-beaten`,
           # `-orchard`, `-sour`, `-boss`, `-truffles`, `-embers`, `-pies`, `-tutorial`, `-daily`,
-          # `-archive`, `-title`, `-title-fresh`, `-settings`, `-reminder`, `-toll`, `-barn-map`,
+          # `-archive`, `-archive-free`, `-archive-offer`, `-title`, `-title-fresh`, `-settings`, `-reminder`, `-toll`, `-barn-map`,
           # `-barn`, `-dressed-board`, `-dressed-title`, `-daily-held`, `-postcard`, `-record` and
           # `-peak-record` are launch arguments the app understands, so the universe map,
           # every world's trail, the boards, the practice pen, the daily puzzle and its
@@ -220,6 +220,11 @@ jobs:
           # the most that card ever has to fit, with *Share your score* among it. Numbered
           # past every shot already in the gallery, with room left for an open branch's.
           capture 113 daily_held -daily-held
+
+          # The archive as a player who has not paid finds it, with the line under it that
+          # says which days are free, and the offer a day before yesterday raises over it.
+          capture 115 archive_free -archive-free
+          capture 117 archive_offer -archive-offer
 
           # The cut scenes are not photographed here. There are a hundred and fourteen
           # shots across the game's thirty-six films, every one of them stopped on a clock

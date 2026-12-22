@@ -1112,6 +1112,13 @@ A puzzle a day, on its own board, with a clock running on it.
 - **Nothing here unlocks anything.** The meadow is a trail, where one stop opens the next.
   The archive is a calendar: a week missed is a week of squares nobody has washed gold
   rather than a wall, and the only thing shut is tomorrow — until it is today.
+- **Today and yesterday are free.** The calendar opens for everybody, and those two days play
+  for everybody; tapping any day before them without the full game raises the offer of it,
+  which leads with the days rather than the levels. Yesterday used to be behind the wall as
+  well, which asked a player to buy the archive without ever having played a day out of it. The
+  line under the calendar says which days are free until the game is bought. The rule is
+  `DailyAlmanac.isBehindTheWall`, and `DailyAlmanacTests` pins it. A reminder or a friend's
+  link opens the day it names either way.
 - **The whole year ships with the game.** The puzzles are not fetched: tomorrow's board is
   already on the phone the day the game is installed, and what keeps it out of reach is a
   rule rather than a gap. A player who puts the clock forward can walk into next week, and
@@ -1132,10 +1139,9 @@ A puzzle a day, on its own board, with a clock running on it.
   visits used to end half a minute later on the card that said the day was done; the ones
   that carried on to the trail were the ones that stayed for an hour. So today's card, opened
   from the title screen, leads with *Continue* and the name of the world Play would carry on
-  in — the meadow, or the furthest world open — over *Done*. A player who owns the archive and
-  has not held yesterday is offered *Yesterday's puzzle* beside it; one who has not bought
-  the game is not, since yesterday is behind the wall for them and a button that opens an
-  offer on the card that just congratulated them is one ask too many.
+  in — the meadow, or the furthest world open — over *Done*. A player who has
+  not held yesterday is offered *Yesterday's puzzle* beside it, whether or not they have bought
+  the game, since yesterday is free. Held the morning after, it still counts towards the run.
 - **A held day goes on a postcard.** Once the pen holds, the verdict card offers *Share
   your score*, the width of the card and in clay so it is not taken for the way on, and one
   press of it puts the phone's share sheet up with the card already in it. What goes is a
@@ -1958,9 +1964,9 @@ of the rest, and what remains is the listing agreeing with them:
       build** — left off, the map sells a thing the store has never heard of.
 - [ ] Review notes tell a reviewer the way to the money as well as the way around it: no
       account and no sign-in, every world in the build, and the purchase sheet one press past
-      **Archive** — the universe map raises it too, but only opens once the meadow boss is
-      beaten, which a reviewer will not have done. The notes are written out in the listing
-      doc.
+      **Archive**, on any day before yesterday — the universe map raises it too, but only
+      opens once the meadow boss is beaten, which a reviewer will not have done. The notes are
+      written out in the listing doc.
 
 ## Tech Stack
 

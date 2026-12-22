@@ -170,9 +170,9 @@ final class RememberedStorefront: Storefront {
 /// Whether the full game has been bought, and the one purchase that buys it.
 ///
 /// Pigpen ships as the meadow and the day: the first world, played end to end, and today's
-/// board every morning. Everything past that — every other world on the universe map, and
-/// every day but today in the archive — is the full game, unlocked once with a single
-/// non-consumable purchase and owned for good after.
+/// board every morning, with yesterday's still there beside it. Everything past that — every
+/// other world on the universe map, and every day before yesterday in the archive — is the
+/// full game, unlocked once with a single non-consumable purchase and owned for good after.
 ///
 /// It is built the way `Analytics` is, with two seams rather than one: a `store`, where the
 /// last-known answer is cached so the game can gate itself the instant it draws, and a

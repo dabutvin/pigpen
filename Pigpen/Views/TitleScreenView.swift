@@ -413,11 +413,13 @@ struct TitleScreenView: View {
     /// board, and the trail is what goes up.
     ///
     /// The knock is taken rather than read, so one tap opens one board and coming back here
-    /// later does not open it again. A day the almanac has nothing for, or one still to
-    /// come, is let go rather than opened onto an empty field — neither should ever have had
-    /// a reminder laid down for it, and a day cannot be played merely because something on
-    /// the lock screen, or in a chat, said so. A trail the player cannot walk into is the
-    /// universe map's to turn away, since it is the screen that knows why.
+    /// later does not open it again. A day the almanac has nothing for, or one still to come, is
+    /// let go rather than opened onto an empty field — neither should ever have had a reminder
+    /// laid down for it, and a day cannot be played merely because something on the lock screen,
+    /// or in a chat, said so. Nor is a day turned away for being behind the wall: a friend's
+    /// postcard from last week opens for a player who has not bought the game, since a friend
+    /// asking them to have a go is no place for an offer. A trail the player cannot walk into is
+    /// the universe map's to turn away, since it is the screen that knows why.
     private func answerAnyTappedReminder() {
         guard let knock = taps.take() else { return }
         switch knock {
@@ -508,13 +510,15 @@ struct TitleScreenView: View {
         }
     }
 
-    /// The way back to yesterday's board from today's card, for a player who owns the
-    /// archive and has not held yesterday yet. A player who has not bought the game is not
-    /// shown it: yesterday is behind the wall for them, and a button that opens an offer on
-    /// the card that just congratulated them is one ask too many.
+    /// The way back to yesterday's board from today's card, for a player who has not held
+    /// yesterday yet. Bought or not, since yesterday is everybody's: the button always opens
+    /// a board. It asks the almanac all the same, so that if yesterday ever went behind the
+    /// wall this would go with it — a button that opens an offer on the card that just
+    /// congratulated the player is one ask too many.
     private func yesterday(from date: DailyDate) -> WayOnward? {
         let before = date.dayBefore
-        guard date == today, fullGame.isUnlocked, DailyAlmanac.isOpen(before, today: today),
+        guard date == today, DailyAlmanac.isOpen(before, today: today),
+              !DailyAlmanac.isBehindTheWall(before, today: today, isUnlocked: fullGame.isUnlocked),
               !daily.isComplete(before)
         else { return nil }
         return WayOnward(title: String(localized: "Yesterday's puzzle")) {

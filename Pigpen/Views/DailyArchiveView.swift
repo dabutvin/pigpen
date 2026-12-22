@@ -16,8 +16,8 @@ struct DailyArchiveView: View {
     let today: DailyDate
 
     /// Whether the full game has been bought. The calendar opens for nothing — every day
-    /// is drawn, every month turns — but only today's board plays for free; tapping any
-    /// other day raises the offer instead of the board.
+    /// is drawn, every month turns — but only today's board and yesterday's play for free;
+    /// tapping any day before them raises the offer instead of the board.
     var fullGame: FullGame = .shared
 
     @State private var progress: DailyProgress
@@ -25,7 +25,7 @@ struct DailyArchiveView: View {
     /// The day whose board is on screen. Emptying it pops back to the calendar.
     @State private var playing: DailyDate?
     /// Whether the offer of the full game is up, raised by tapping a day the free game does
-    /// not open — any day but today.
+    /// not open — any day before yesterday.
     @State private var isOffering = false
 
     init(
@@ -279,9 +279,11 @@ struct DailyArchiveView: View {
         )
     }
 
-    /// What the calendar is for, said once at the bottom rather than on every square.
+    /// What the calendar is for, said once at the bottom rather than on every square. A
+    /// player who has not bought the game is told which days are theirs instead, since no
+    /// square says so and the only other way to find out is to tap one and be asked to pay.
     private var footnote: some View {
-        Text("Every daily puzzle so far is here. Each new day unlocks when it arrives.")
+        footnoteWords
             .font(.system(size: 11, weight: .semibold))
             .foregroundStyle(GamePalette.cream.opacity(0.75))
             .multilineTextAlignment(.center)
@@ -290,12 +292,19 @@ struct DailyArchiveView: View {
             .padding(.horizontal, 12)
     }
 
+    private var footnoteWords: Text {
+        if fullGame.isUnlocked {
+            return Text("Every daily puzzle so far is here. Each new day unlocks when it arrives.")
+        }
+        return Text("Today's and yesterday's puzzles are free. The full game opens the rest.")
+    }
+
     private func open(_ date: DailyDate) {
         guard DailyAlmanac.isOpen(date, today: today) else { return }
-        // Today's board is the free one; any other day out of the archive is the full game.
-        // The calendar was walkable the whole way here — this is the one tap that meets the
-        // wall, on the very day the player reached for.
-        if date != today, !fullGame.isUnlocked {
+        // Today's board and yesterday's are the free ones; any day before them is the full
+        // game. The calendar was walkable the whole way here — this is the one tap that
+        // meets the wall, on the very day the player reached for.
+        if DailyAlmanac.isBehindTheWall(date, today: today, isUnlocked: fullGame.isUnlocked) {
             Haptics.tap(.medium)
             Sounds.play(.press)
             Analytics.record(.offerShown(from: FullGameOfferSource.archive.rawValue))
