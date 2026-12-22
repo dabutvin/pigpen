@@ -87,8 +87,20 @@ final class PigWardrobe {
         self.outfit = store.loadOutfit()
     }
 
-    func wear(_ outfit: PigOutfit) {
+    /// Puts something on her, unless it is an outfit the daily puzzle has yet to hang up.
+    ///
+    /// The only place a lock is asked about. What she already has on is never looked at twice:
+    /// loading a choice and reading it again both take it as it was kept, so nothing is ever
+    /// taken off a pig who is wearing it.
+    ///
+    /// - Parameter daysHeld: How many daily puzzles have been held on time, which is what opens
+    ///   an earned outfit. The free ones never ask.
+    /// - Returns: Whether she is wearing it.
+    @discardableResult
+    func wear(_ outfit: PigOutfit, daysHeld: Int = 0) -> Bool {
+        guard outfit == self.outfit || outfit.isUnlocked(daysHeld: daysHeld) else { return false }
         self.outfit = outfit
+        return true
     }
 
     /// Reads the choice again, for a screen that has been sitting behind another one while the

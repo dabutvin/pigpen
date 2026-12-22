@@ -201,9 +201,10 @@ final class RememberedDailyRecords: DailyRecordStore {
 /// What the player has made of the daily puzzles: which days are complete, how well, how
 /// quickly, and how many days in a row.
 ///
-/// Nothing here unlocks anything. A daily is opened by the calendar rather than by the day
+/// Nothing here unlocks a puzzle. A daily is opened by the calendar rather than by the day
 /// before it, so a week missed is a week missed rather than a wall — the only thing a run
-/// of completed days buys is the run itself.
+/// of completed days buys is the run itself. What the days held on time add up to is another
+/// matter: run or no run, they hang outfits in the dressing barn. See `DailyMilestone`.
 @MainActor
 @Observable
 final class DailyProgress {
@@ -216,6 +217,10 @@ final class DailyProgress {
     private(set) var draftsByDay: [String: DailyDraft]
     /// The days first held more than a day late, which a run of days does not count.
     private(set) var lateDays: Set<String>
+    /// The milestone the last pen filed took the player over, and nothing when it took them
+    /// over none — so a day played again, which adds no day, clears it. It is what the held
+    /// day's card reads its news off, and it is not kept: news is only news once.
+    @ObservationIgnored private(set) var milestoneJustReached: DailyMilestone?
     @ObservationIgnored private let store: any DailyRecordStore
 
     init(store: any DailyRecordStore = StoredDailyRecords()) {
@@ -267,7 +272,18 @@ final class DailyProgress {
     /// Whether a day is part of a run: held, and held while it was still the day's board or
     /// the morning after — not dug out of the archive a week later.
     func countsTowardTheRun(_ date: DailyDate) -> Bool {
-        isComplete(date) && !lateDays.contains(date.id)
+        countsTowardTheRun(dayFiledAs: date.id)
+    }
+
+    private func countsTowardTheRun(dayFiledAs id: String) -> Bool {
+        (starsByDay[id] ?? 0) > 0 && !lateDays.contains(id)
+    }
+
+    /// Every day that counts toward a run, whether or not there is a run it is part of: what
+    /// the milestones are counted in. A day missed leaves it standing where it was, and one dug
+    /// out of the archive late never joins it.
+    var daysHeldOnTime: Int {
+        starsByDay.keys.filter { countsTowardTheRun(dayFiledAs: $0) }.count
     }
 
     /// How many days in a row are complete, counting back from today. A day still to be
@@ -305,7 +321,16 @@ final class DailyProgress {
         on date: DailyDate,
         heldOn: DailyDate = .today()
     ) {
+        milestoneJustReached = nil
         guard verdict.stars > 0 else { return }
+
+        let heldBefore = daysHeldOnTime
+        defer {
+            milestoneJustReached = DailyMilestone.reached(
+                goingFrom: heldBefore,
+                to: daysHeldOnTime
+            )
+        }
 
         if !isComplete(date), date.dayAfter < heldOn {
             lateDays.insert(date.id)
@@ -445,6 +470,7 @@ final class DailyProgress {
         submittedPensByDay = [:]
         draftsByDay = [:]
         lateDays = []
+        milestoneJustReached = nil
         store.erase()
     }
 }

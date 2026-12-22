@@ -29,6 +29,10 @@ struct PuzzleView: View {
     /// everybody, which is what makes it worth sending, and a trail stop is nobody else's
     /// morning.
     private let postcard: ((Set<GridPoint>, TimeInterval?) -> DailyPostcard?)?
+    /// A line the held card has to say under its verdict, asked for every time a pen holds and
+    /// answered with nothing nearly every time: a day that hung a new outfit in the barn. Only
+    /// a daily hands one in.
+    private let news: (() -> String?)?
     /// What that way back is called, and the glyph it wears. The meadow's is Continue with
     /// a signpost, because the trail is waiting; a day's is Done with a seal, because the
     /// day is finished and the title is what sits behind it.
@@ -108,6 +112,10 @@ struct PuzzleView: View {
     /// the pen holds, so the button can hand it straight to the share sheet with nothing in
     /// between, and torn up the moment the player goes back out to build.
     @State private var shareable: DailyPostcard?
+    /// What the held card says under its verdict, when there is anything: see `news`. Gone the
+    /// moment the player goes back out to build, so it is said over the pen that earned it and
+    /// not over the next one.
+    @State private var newsOnTheCard: String?
     /// Whether the gate opens the moment the screen is up, with the card brought straight up
     /// rather than at the end of the lap of honour. Only a screenshot run asks for it: the
     /// card a held pen comes up with is otherwise behind a celebration on a clock, and a
@@ -135,7 +143,8 @@ struct PuzzleView: View {
         wardrobe: PigWardrobe = .shared,
         onPenned: ((PenVerdict, TimeInterval, Set<GridPoint>) -> Void)? = nil,
         onLeave: ((PuzzleGame, Stopwatch?) -> Void)? = nil,
-        postcard: ((Set<GridPoint>, TimeInterval?) -> DailyPostcard?)? = nil
+        postcard: ((Set<GridPoint>, TimeInterval?) -> DailyPostcard?)? = nil,
+        news: (() -> String?)? = nil
     ) {
         self.init(
             game: PuzzleGame(level: level),
@@ -152,7 +161,8 @@ struct PuzzleView: View {
             wardrobe: wardrobe,
             onPenned: onPenned,
             onLeave: onLeave,
-            postcard: postcard
+            postcard: postcard,
+            news: news
         )
     }
 
@@ -177,12 +187,14 @@ struct PuzzleView: View {
         onPenned: ((PenVerdict, TimeInterval, Set<GridPoint>) -> Void)? = nil,
         onLeave: ((PuzzleGame, Stopwatch?) -> Void)? = nil,
         postcard: ((Set<GridPoint>, TimeInterval?) -> DailyPostcard?)? = nil,
+        news: (() -> String?)? = nil,
         opensOnTheVerdict: Bool = false
     ) {
         self.opensOnTheVerdict = opensOnTheVerdict
         self.onPenned = onPenned
         self.onLeave = onLeave
         self.postcard = postcard
+        self.news = news
         self.treatSkin = treatSkin
         self.skin = skin
         self.day = day
@@ -668,7 +680,7 @@ struct PuzzleView: View {
         case .penned(let pen):
             verdictCard(
                 headline: pennedHeadline(tally: level.tally(for: pen)),
-                detail: nil,
+                detail: newsOnTheCard,
                 tint: GamePalette.clover
             ) {
                 pennedActions
@@ -1174,6 +1186,7 @@ struct PuzzleView: View {
             // from the edge of the map; only the fading back in is played.
             celebration = nil
             shareable = nil
+            newsOnTheCard = nil
             sendHome()
             withAnimation(.easeOut(duration: 0.25)) {
                 showsVerdict = false
@@ -1233,6 +1246,7 @@ struct PuzzleView: View {
             // Written after the day is recorded, so the run of days on the card counts
             // this one.
             shareable = postcard?(game.fences, heldIn)
+            newsOnTheCard = news?()
             // Whatever a cancelled escape walk left behind, the board about to be
             // celebrated on has every animal home and in plain view: a mark left past the
             // rim would otherwise stand outside the pen, and one left faded out would run

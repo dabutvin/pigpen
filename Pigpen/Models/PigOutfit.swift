@@ -70,13 +70,13 @@ struct OutfitFit: Equatable, Sendable {
     /// How far it is tipped, in degrees. A hat worn dead straight is a hat nobody had any fun
     /// with.
     let lean: Double
-    /// How far out each way a *pair* of them is worn, and nothing at all for the eleven things
-    /// she wears one of.
+    /// How far out each way a *pair* of them is worn, and nothing at all for the things she
+    /// wears one of.
     ///
-    /// Boots are the only thing in the barn that comes in twos, and one boot hung under a pig
-    /// is not a small pair of boots — it is a boot somebody has dropped. A pair is the same
-    /// glyph drawn twice, the second one mirrored, so the two are a left and a right rather
-    /// than the same foot standing beside itself.
+    /// Boots and wings are the only things in the barn that come in twos, and one boot hung
+    /// under a pig is not a small pair of boots — it is a boot somebody has dropped. A pair is
+    /// the same glyph drawn twice, the second one mirrored, so the two are a left and a right
+    /// rather than the same foot standing beside itself.
     let apart: Double?
 
     init(scale: Double, across: Double, down: Double, lean: Double, apart: Double? = nil) {
@@ -129,6 +129,12 @@ struct OutfitFit: Equatable, Sendable {
     static func onTheFeet(scale: Double, apart: Double) -> OutfitFit {
         OutfitFit(scale: scale, across: 0, down: 0.62, lean: 0, apart: apart)
     }
+
+    /// Something worn at her sides, one to each, which on a pig drawn as a face means off her
+    /// cheeks: level with her snout, below her eyes and outside them.
+    static func atTheSides(scale: Double, apart: Double) -> OutfitFit {
+        OutfitFit(scale: scale, across: 0, down: 0.12, lean: 0, apart: apart)
+    }
 }
 
 /// What the pig has on.
@@ -140,8 +146,10 @@ struct OutfitFit: Equatable, Sendable {
 /// about clothes to draw her in them. It also means an outfit costs nothing to carry about:
 /// a string in the defaults, and two numbers and a turn at the moment of drawing.
 ///
-/// Twelve of them hang in the dressing barn, and `asSheComes` is the thirteenth peg: the pig
+/// Fifteen of them hang in the dressing barn, and `asSheComes` is the sixteenth peg: the pig
 /// as the game has always shipped her, which is where a player who has had enough of hats goes.
+/// Twelve are hers the moment the barn is open. The other three are hung up by keeping at the
+/// daily puzzle — see `DailyMilestone`, which says what each one takes.
 ///
 /// The raw values are what the choice is kept under on the phone, so they are not to be
 /// renamed — a player who has put a crown on her is entitled to find it there next week.
@@ -160,14 +168,33 @@ enum PigOutfit: String, CaseIterable, Identifiable, Sendable {
     case scarf
     case rosette
     case wellies
+    case luckyClover
+    case bell
+    case wings
 
     var id: String { rawValue }
 
-    /// The twelve outfits, in the order the dressing barn hangs them up: the hats together,
+    /// All fifteen outfits, in the order the dressing barn hangs them up: the hats together,
     /// then what goes on the face, then what is tucked behind an ear, then what hangs at the neck,
-    /// and the boots last. `asSheComes` is not one of them — it is the bare peg the barn keeps
-    /// at the front, and a player wearing nothing is not wearing an outfit.
+    /// and the boots — and after those the three the daily puzzle hangs up, soonest first.
+    /// `asSheComes` is not one of them — it is the bare peg the barn keeps at the front, and a
+    /// player wearing nothing is not wearing an outfit.
     static var wardrobe: [PigOutfit] { allCases.filter { $0 != .asSheComes } }
+
+    /// The twelve that ask for nothing but the barn being open.
+    static var free: [PigOutfit] { wardrobe.filter { $0.milestone == nil } }
+
+    /// The three that are earned by keeping at the daily puzzle, soonest first.
+    static var earned: [PigOutfit] { wardrobe.filter { $0.milestone != nil } }
+
+    /// The milestone that hangs this one up, and nothing at all for a peg that is free.
+    var milestone: DailyMilestone? { DailyMilestone.allCases.first { $0.outfit == self } }
+
+    /// Whether a player with so many daily puzzles held on time may put this on her.
+    func isUnlocked(daysHeld: Int) -> Bool {
+        guard let milestone else { return true }
+        return daysHeld >= milestone.days
+    }
 
     /// What the peg is labelled.
     var name: String {
@@ -185,6 +212,9 @@ enum PigOutfit: String, CaseIterable, Identifiable, Sendable {
         case .scarf: String(localized: "Scarf")
         case .rosette: String(localized: "Rosette")
         case .wellies: String(localized: "Wellies")
+        case .luckyClover: String(localized: "Lucky Clover")
+        case .bell: String(localized: "Bell")
+        case .wings: String(localized: "Wings")
         }
     }
 
@@ -204,6 +234,11 @@ enum PigOutfit: String, CaseIterable, Identifiable, Sendable {
         case .scarf: "🧣"
         case .rosette: "🏅"
         case .wellies: "🥾"
+        case .luckyClover: "🍀"
+        case .bell: "🔔"
+        // From the emoji of 2022, which every phone this game runs on has: they came to the
+        // iPhone in 16.4, and the game asks for 17.
+        case .wings: "🪽"
         }
     }
 
@@ -253,6 +288,16 @@ enum PigOutfit: String, CaseIterable, Identifiable, Sendable {
         // A pair, and a little smaller each than the single boot they replace, so the two of
         // them together stand no wider under her than she is.
         case .wellies: OutfitFit.onTheFeet(scale: 0.30, apart: 0.17)
+        // A touch larger than the sunflower, since four leaves on a stalk fill less of their
+        // picture than a flower's face does.
+        case .luckyClover: OutfitFit.behindTheEar(scale: 0.40)
+        // Hung by the loop at the very top of its picture, the way the rosette is by its
+        // ribbon: the loop is tucked under her jaw and the whole of the bell swings below it.
+        case .bell: OutfitFit.atTheNeck(scale: 0.38, down: 0.61)
+        // The one pig in the barn who might get off the ground. Set out far enough that the
+        // roots of them cover her cheeks and not her eyes, and no further than the edge of the
+        // tile she is standing on.
+        case .wings: OutfitFit.atTheSides(scale: 0.44, apart: 0.48)
         }
     }
 

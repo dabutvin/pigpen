@@ -272,10 +272,12 @@ no stars, because there is nothing behind it to earn them at:
 - Nothing is recorded against it: no stars, no rainbow, no wall on file. A door is somewhere to
   go, not something to beat.
 
-Inside is the pig on a stand and thirteen pegs: **twelve outfits**, and the bare one she arrived on.
-A peg is the pig wearing the thing, with its name under her and nothing else — a picture of her
-in it is a better account of an outfit than a line of writing beneath the picture, and thirteen
-captions under thirteen pictures of the same pig say it thirteen times worse.
+Inside is the pig on a stand and sixteen pegs: **fifteen outfits**, and the bare one she arrived
+on. Twelve of the outfits are hers the moment the doors open. The last three are hung up by
+[keeping at the daily puzzle](#days-that-add-up), and stand on a card of their own under the rest.
+A free peg is the pig wearing the thing, with its name under her and nothing else — a picture of
+her in it is a better account of an outfit than a line of writing beneath the picture, and
+thirteen captions under thirteen pictures of the same pig say it thirteen times worse.
 
 | Peg | Where it hangs |
 |---|---|
@@ -291,7 +293,15 @@ captions under thirteen pictures of the same pig say it thirteen times worse.
 | Scarf 🧣 | Knotted under her jaw, hanging below it |
 | Rosette 🏅 | At her neck, hanging below it |
 | Wellies 🥾 | A pair, under her, clear of her chin |
+| Lucky Clover 🍀 | Behind one ear, after 7 daily puzzles held on time |
+| Bell 🔔 | At her neck, hanging below it, after 30 |
+| Wings 🪽 | A pair, one off each cheek, after 100 |
 | Just the pig | Nothing at all, which is where she starts |
+
+An earned peg that is still shut is the pig in the outfit, dimmed, with a lock in the corner and
+how far along it is under the name: *12 of 30 daily puzzles*. Tapping it leaves her in what she
+had on, and a screen reader says that it is locked and what opens it. Nothing is ever taken *off*
+her: the lock is asked about only when a peg is tapped, never of an outfit she is wearing.
 
 Whatever is on the peg with the tick beside it, she wears **everywhere**: on every board, on
 the signpost trail, in the practice pen, and out in front of the title. The game has drawn her
@@ -302,9 +312,9 @@ dressing-barn mirror. The two pairs of glasses are the one thing in the barn mea
 than eyed: they hang off the line her eyes are actually drawn on — which is *below* the middle
 of the picture she is drawn in, where a hat placed by eye assumes it is above — and they are set
 wide enough to bury both eyes, or she wears them on her forehead with the bottom of each eye
-showing under the lenses. The wellies are the one peg that hangs **two** glyphs rather than one,
-since boots come in twos: the same boot drawn either side of her and the second one mirrored, so
-she stands in a left and a right instead of dangling a single boot under her chin. Everything
+showing under the lenses. The wellies and the wings are the two pegs that hang **two** glyphs rather than one,
+since boots and wings come in twos: the same boot drawn either side of her and the second one
+mirrored, so she stands in a left and a right instead of dangling a single boot under her chin. Everything
 already done to the pig — squashed flat on a landing, leaned
 into a trot, a shadow under her, a hop when a finger lands on her — is done to the whole of
 her, clothes included. The painted films keep their own pig: a cut scene is a still, not the
@@ -1109,7 +1119,7 @@ A puzzle a day, on its own board, with a clock running on it.
   day still to come. The stars a day gave up sit under its square. It opens on the month
   you are in and turns back as far as the first day the book has, however many years ago
   that was — a daily does not expire when the year it belongs to does.
-- **Nothing here unlocks anything.** The meadow is a trail, where one stop opens the next.
+- **Nothing here unlocks a puzzle.** The meadow is a trail, where one stop opens the next.
   The archive is a calendar: a week missed is a week of squares nobody has washed gold
   rather than a wall, and the only thing shut is tomorrow — until it is today.
 - **Today and yesterday are free.** The calendar opens for everybody, and those two days play
@@ -1142,6 +1152,17 @@ A puzzle a day, on its own board, with a clock running on it.
   in — the meadow, or the furthest world open — over *Done*. A player who has
   not held yesterday is offered *Yesterday's puzzle* beside it, whether or not they have bought
   the game, since yesterday is free. Held the morning after, it still counts towards the run.
+<a id="days-that-add-up"></a>
+- **Days add up, whether or not they are in a row.** At seven, thirty and a hundred daily
+  puzzles held on time, a new outfit goes up in the [dressing barn](#the-dressing-barn): a lucky
+  clover, a bell, and a pair of wings. What is counted is every day held on time there has ever
+  been and not the run of them, so a day missed takes nothing away; and on time means what it
+  means to the run — on the day, or the morning after — so days dug out of the archive late are
+  held but do not count. The count is read off the book of days rather than kept beside it, which
+  is why a player who was at it before there was anything to win finds it already won. The held
+  day's card says so on the day it happens, in one line under the verdict and only once: a day
+  played again adds no day, and a player who updates already past a milestone is not read a list.
+  `DailyMilestone` holds the three of them.
 - **A held day goes on a postcard.** Once the pen holds, the verdict card offers *Share
   your score*, the width of the card and in clay so it is not taken for the way on, and one
   press of it puts the phone's share sheet up with the card already in it. What goes is a
@@ -1624,7 +1645,7 @@ waiting for somebody to write in about it. What is counted is anonymous, the swi
 stops it is one screen away behind the gear, and nothing about it is a condition of
 playing.
 
-**What goes out.** Thirty-nine signals, all of them written out in one place —
+**What goes out.** Forty-two signals, all of them written out in one place —
 `AnalyticsSignal` in `Pigpen/Models/Analytics.swift` — so the list of what this game knows
 about its players can be read end to end, by whoever is reading the charts and by whoever
 is filling in Apple's privacy questionnaire.
@@ -1640,6 +1661,7 @@ is filling in Apple's privacy questionnaire.
 | `Level.released` | A level past the meadow handed to a player who has not paid, by the free game's one a day |
 | `World.tollShort` | A player stopped at the top of a world by a boss's toll, and how many stars short |
 | `World.held` | Every pen in a world held |
+| `Record.opened` | The landmark at the foot of a trail tapped open, and how much of that world was held |
 | `Daily.opened` / `.held` / `.archiveOpened` | The book of days, which day it was and whether it was today's, and the run of days behind a held one |
 | `Daily.onward` | Where a player went from a held day's card: on to the trail, or back to yesterday's board |
 | `Daily.shared` | A held day's postcard handed to the share sheet. `fencing` is always `false` now that the card goes without the wall in one press; it was `true` or `false` when the card was held up first on a sheet with a switch, which was counted as `Daily.postcardOpened` |
@@ -1651,6 +1673,7 @@ is filling in Apple's privacy questionnaire.
 | `Film.reelOpened` | Every cut scene asked for end to end, from behind the gear |
 | `Settings.opened` / `.dataCleared` / `.soundsSwitched` / `.musicSwitched` / `.hapticsSwitched` / `.analyticsSwitched` | The sheet behind the gear, and its switches — the noises, the music, the buzzing and the counting |
 | `Dressing.opened` / `.outfitWorn` | The dressing barn, which door it was opened through, and what the pig was put in |
+| `Dressing.outfitEarned` | An outfit hung up by keeping at the daily puzzle: which, and how many days held on time it took. Sent on the day that reached it, so a player already past a milestone when it arrived is not counted |
 | `Settings.pageOpened` | The support page or the privacy policy opened from behind the gear |
 | `Store.offerShown` / `.purchase` / `.restore` | The offer of the full game, which wall raised it, and how the buying went — and which wall sold it |
 | `Rating.asked` | Apple's own rating prompt asked for, and which high point asked for it |
@@ -2465,6 +2488,7 @@ Pigpen/
 │   ├── DailyAlmanac.swift       # The book of daily puzzles, and which of them are open yet
 │   ├── DailyAlmanacData.swift   # Generated: every daily puzzle, one line to a day
 │   ├── DailyProgress.swift      # Days done: stars, times, best pens, walls, drafts, streaks
+│   ├── DailyMilestone.swift     # Seven, thirty and a hundred days held on time, and the outfit each hangs up
 │   ├── DailyPostcard.swift      # What a held day's card says: the verdict, the clock, the run, the day's address
 │   ├── DailyReminder.swift      # The reminder each morning: whether, at what hour, and what it says
 │   ├── ReminderScheduler.swift  # The phone's notification centre, behind a protocol a test can stand in for
@@ -2477,7 +2501,7 @@ Pigpen/
 │   ├── AskLedger.swift          # Every ask the game makes — the store, a reminder, a rating — kept from piling up on one another
 │   ├── AppStoreReviews.swift    # Apple's own rating prompt, and the address of the listing behind it
 │   ├── AppRelease.swift         # Which version and build this is, read out of the bundle in one place
-│   ├── PigOutfit.swift          # The twelve outfits, and where each one hangs on the pig
+│   ├── PigOutfit.swift          # The fifteen outfits, where each one hangs on the pig, and which are earned
 │   ├── PigWardrobe.swift        # What she is wearing, where it is kept, and what opens the dressing barn
 │   ├── Analytics.swift          # Every signal the game sends, and the one switch that stops them
 │   ├── TelemetryDeckSink.swift  # Puts a batch of signals on the wire, in a dozen lines of URLSession
@@ -2511,7 +2535,7 @@ Pigpen/
 │   ├── WorldTrail.swift         # Stops and the barn ↔ points on screen, and the curves between them
 │   ├── LevelSignpost.swift      # One sign on the map: a numbered stop with its stars, or the door to the barn
 │   ├── TollNoticeView.swift     # The card over a shut boss: its price, your stars, and how many more you need
-│   ├── DressingBarnView.swift   # The barn beside the orchard: the pig on a stand, and thirteen pegs
+│   ├── DressingBarnView.swift   # The barn beside the orchard: the pig on a stand, and sixteen pegs
 │   ├── DressedAnimal.swift      # An animal, with whatever the pig is wearing hung on top of her
 │   ├── BarnMark.swift           # The barn, painted once: the landmark on the map, and the mark on the barn's sign
 │   ├── PuzzleView.swift         # A puzzle end to end: build, release, verdict

@@ -202,6 +202,7 @@ struct PigpenApp: App {
         case peakRecord = "-peak-record"
         case barnMap = "-barn-map"
         case barn = "-barn"
+        case barnEarned = "-barn-earned"
         case dressedBoard = "-dressed-board"
         case dressedTitle = "-dressed-title"
         case universe = "-universe"
@@ -214,6 +215,7 @@ struct PigpenApp: App {
         case tutorial = "-tutorial"
         case daily = "-daily"
         case dailyHeld = "-daily-held"
+        case dailyMilestone = "-daily-milestone"
         case postcard = "-postcard"
         case archive = "-archive"
         case archiveFree = "-archive-free"
@@ -410,11 +412,19 @@ struct PigpenApp: App {
         case .barn:
             // The barn itself, with something already on her, since an undressed pig on the
             // stand says nothing the trail does not say. The wellies rather than a hat: most
-            // of the thirteen pegs are on screen under the mirror already, and the ones that
+            // of the free pegs are on screen under the mirror already, and the ones that
             // are not are those worn lowest — so the shot shows the most of the barn by
             // standing one of those on the mirror, and a pair of boots, being the one garment
             // hung twice, is what most wants looking at large.
-            DressingBarnView(wardrobe: .remembering(.wellies))
+            DressingBarnView(daysHeld: 12, wardrobe: .remembering(.wellies))
+        case .barnEarned:
+            // The foot of the same barn, where the pegs the daily puzzle hangs up are: one of
+            // them open, one on her, and one still shut with its count under it.
+            DressingBarnView(
+                daysHeld: 45,
+                wardrobe: .remembering(.bell),
+                opensAtTheFoot: true
+            )
         case .dressedBoard:
             // What the barn is for, and the half of it the barn itself cannot show: a board
             // opened by a pig who has been dressed. The outfit is not a thing she wears in
@@ -423,7 +433,8 @@ struct PigpenApp: App {
         case .dressedTitle:
             // The same again out in front of the title, which is the one pig in the game
             // painted into a canvas rather than drawn as a glyph on a board — a different
-            // piece of drawing, and so worth its own photograph.
+            // piece of drawing, and so worth its own photograph. In the wings, because a pair is
+            // the one thing that drawing has to do for itself that a single hat would not show.
             TitleScreenView(
                 progress: .partWayThrough(),
                 daily: .partWayThroughTheMonth(today: Self.photographed, includingToday: true),
@@ -432,7 +443,7 @@ struct PigpenApp: App {
                 // over the pasture is a photograph of a sheet: the pig is the whole subject here.
                 reminder: .reminding(),
                 today: Self.photographed,
-                wardrobe: .remembering(.crown),
+                wardrobe: .remembering(.wings),
                 rating: .neverAsked()
             )
         case .universe:
@@ -521,12 +532,13 @@ struct PigpenApp: App {
                     progress: DailyProgress(store: RememberedDailyRecords())
                 )
             }
-        case .dailyHeld:
+        case .dailyHeld, .dailyMilestone:
             // The same day with a pen that held and could still be bigger, opened on the
             // card it comes up with — the busiest that card gets: *Start over* and *Go
             // bigger*, *Share your score* under them, the trail to carry on to, and
             // yesterday's board beside *Done*. Nothing is recorded anywhere: the day's
-            // record is a closure that does nothing.
+            // record is a closure that does nothing. The milestone's shot is the same card with
+            // the longest thing it ever has to say on it as well: a new outfit in the barn.
             if let day = DailyAlmanac.level(on: Self.photographed) {
                 PuzzleView(
                     game: .aDayHeld(day),
@@ -546,6 +558,9 @@ struct PigpenApp: App {
                             seconds: seconds,
                             streak: 6
                         )
+                    },
+                    news: {
+                        photograph == .dailyMilestone ? DailyMilestone.aWeek.news : nil
                     },
                     opensOnTheVerdict: true
                 )

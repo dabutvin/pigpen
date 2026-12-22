@@ -210,7 +210,7 @@ struct WorldMapView: View {
             }
         }
         .fullScreenCover(isPresented: $isDressingUp) {
-            DressingBarnView()
+            DressingBarnView(daysHeld: DailyProgress().daysHeldOnTime)
                 .onAppear {
                     Analytics.record(.dressingBarnOpened(from: DressingBarn.Door.map.rawValue))
                 }
