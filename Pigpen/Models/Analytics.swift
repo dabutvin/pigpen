@@ -632,6 +632,18 @@ extension AnalyticsSignal {
         AnalyticsSignal("Dressing.outfitWorn", ["outfit": outfit])
     }
 
+    /// An outfit hung up by keeping at the daily puzzle, and how many days held on time it took.
+    /// Sent once, on the day that reached it — a player who was already past a milestone when
+    /// there first was one is not counted here — so the drop from seven to thirty to a hundred
+    /// is how many of the players who start on the dailies are still at it.
+    static func outfitEarned(_ outfit: String, days: Int) -> AnalyticsSignal {
+        AnalyticsSignal(
+            "Dressing.outfitEarned",
+            ["outfit": outfit, "days": String(days)],
+            value: Double(days)
+        )
+    }
+
     // MARK: The full game
 
     /// The offer of the full game put in front of somebody. `from` is where it was raised —

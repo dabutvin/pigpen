@@ -53,6 +53,11 @@ struct DailyPuzzleView: View {
                             streak: progress.streak(upTo: date)
                         )
                     )
+                    if let milestone = progress.milestoneJustReached {
+                        Analytics.record(
+                            .outfitEarned(milestone.outfit.rawValue, days: milestone.days)
+                        )
+                    }
                 },
                 onLeave: { game, clock in
                     progress.saveDraft(from: game, clock: clock, on: date)
@@ -68,7 +73,10 @@ struct DailyPuzzleView: View {
                         // out of the archive is not a run anybody is on.
                         streak: date == DailyDate.today() ? progress.streak(upTo: date) : 0
                     )
-                }
+                },
+                // Asked for once the day is recorded, which is what decides whether there is
+                // any. The same day held again has none.
+                news: { progress.milestoneJustReached?.news }
             )
         } else {
             NoPuzzleView(date: date)

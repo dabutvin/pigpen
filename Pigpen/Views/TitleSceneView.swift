@@ -505,15 +505,26 @@ private struct TitleScene {
 
         // Whatever is on her, drawn inside the same squashed, leaning context as the pig herself,
         // so the hat lands on the landings with her rather than hovering above the trot.
+        //
+        // One of it, or two for the outfits that come in pairs, the second one mirrored — the
+        // same left and right `DressedAnimal` hangs on her everywhere else.
         if let worn = outfit.fit {
-            var wornContext = pigContext
-            wornContext.translateBy(x: pig * CGFloat(worn.across), y: pig * CGFloat(worn.down))
-            wornContext.rotate(by: .degrees(worn.lean))
-            wornContext.draw(
-                Text(verbatim: outfit.glyph).font(.system(size: pig * CGFloat(worn.scale))),
-                at: .zero,
-                anchor: .center
-            )
+            let apart = worn.apart ?? 0
+            let sides: [Double] = worn.apart == nil ? [1] : [1, -1]
+            for side in sides {
+                var wornContext = pigContext
+                wornContext.translateBy(
+                    x: pig * CGFloat(worn.across + apart * side),
+                    y: pig * CGFloat(worn.down)
+                )
+                wornContext.scaleBy(x: CGFloat(side), y: 1)
+                wornContext.rotate(by: .degrees(worn.lean))
+                wornContext.draw(
+                    Text(verbatim: outfit.glyph).font(.system(size: pig * CGFloat(worn.scale))),
+                    at: .zero,
+                    anchor: .center
+                )
+            }
         }
     }
 

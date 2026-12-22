@@ -762,6 +762,77 @@
         }
       }
     },
+    "%lld daily puzzles held.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld daily puzzle held."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld daily puzzles held."
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пройдена %lld головоломка дня."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пройдены %lld головоломки дня."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пройдено %lld головоломок дня."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пройдено %lld головоломки дня."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Tagesrätsel gelöst."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Tagesrätsel gelöst."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld days and counting": {
       "extractionState": "manual",
       "localizations": {
@@ -1349,6 +1420,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld von %2$lld erledigt"
+          }
+        }
+      }
+    },
+    "%lld of %lld daily puzzles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld daily puzzles"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld из %2$lld головоломок дня"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von %2$lld Tagesrätseln"
           }
         }
       }
@@ -2563,6 +2657,29 @@
         }
       }
     },
+    "Bell": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bell"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Колокольчик"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glöckchen"
+          }
+        }
+      }
+    },
     "Best so far: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3759,6 +3876,29 @@
         }
       }
     },
+    "Earned with daily puzzles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earned with daily puzzles"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "За головоломки дня"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verdient mit Tagesrätseln"
+          }
+        }
+      }
+    },
     "Enable notifications to get daily reminders that help you build your streak.": {
       "extractionState": "manual",
       "localizations": {
@@ -4863,6 +5003,29 @@
         }
       }
     },
+    "Hold a daily puzzle on its day, or the day after, and it counts. A missed day takes nothing away.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold a daily puzzle on its day, or the day after, and it counts. A missed day takes nothing away."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Головоломка дня засчитывается, если пройти её в тот же день или на следующий. Пропущенный день ничего не отнимет."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löse ein Tagesrätsel an seinem Tag oder am Tag danach, und es zählt. Ein verpasster Tag nimmt dir nichts weg."
+          }
+        }
+      }
+    },
     "Holding %lld, best %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -5300,6 +5463,29 @@
         }
       }
     },
+    "Locked until %lld daily puzzles are held, %lld so far": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked until %lld daily puzzles are held, %lld so far"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыто: нужно головоломок дня — %1$lld, у тебя пока %2$lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesperrt bis %1$lld Tagesrätsel gelöst sind, bisher %2$lld"
+          }
+        }
+      }
+    },
     "Lotus flowers add a lovely pop of color. The mosquito situation is difficult to overlook.": {
       "extractionState": "manual",
       "localizations": {
@@ -5319,6 +5505,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lotusblüten setzen einen reizenden Farbtupfer. Die Mückenlage lässt sich schwer übersehen."
+          }
+        }
+      }
+    },
+    "Lucky Clover": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucky Clover"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Счастливый клевер"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glücksklee"
           }
         }
       }
@@ -5595,6 +5804,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neuer Tag, neues Rätsel"
+          }
+        }
+      }
+    },
+    "New in the dressing barn: %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New in the dressing barn: %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новое в гардеробе: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in der Kleiderscheune: %@."
           }
         }
       }
@@ -10540,6 +10772,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Welche Rätsel gespielt werden und wie sie laufen — Sterne, Punkte und wie viele Versuche ein Rätsel gebraucht hat. Das zeigt, welche Ebenen zu schwer sind. Kein Name, kein Konto, keine Werbekennung und nichts, was sagt, wer du bist."
+          }
+        }
+      }
+    },
+    "Wings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wings"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Крылья"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flügel"
           }
         }
       }

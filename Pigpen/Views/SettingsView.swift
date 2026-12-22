@@ -135,12 +135,16 @@ struct SettingsView: View {
             FilmReelView(reel: reel)
         }
         // A page of its own, like this sheet and the reel: the barn is a pig on a stand and
-        // thirteen pegs, and a half screen would have the player choosing through a letterbox.
+        // sixteen pegs, and a half screen would have the player choosing through a letterbox.
         .fullScreenCover(isPresented: $isDressingUp) {
-            DressingBarnView(wardrobe: wardrobe, haptics: haptics)
-                .onAppear {
-                    Analytics.record(.dressingBarnOpened(from: DressingBarn.Door.settings.rawValue))
-                }
+            DressingBarnView(
+                daysHeld: daily.daysHeldOnTime,
+                wardrobe: wardrobe,
+                haptics: haptics
+            )
+            .onAppear {
+                Analytics.record(.dressingBarnOpened(from: DressingBarn.Door.settings.rawValue))
+            }
         }
         .sheet(isPresented: $isOffering) {
             FullGameOffer(fullGame: fullGame, source: .settings)
@@ -701,7 +705,7 @@ struct SettingsView: View {
         guard isDressingBarnOpen else {
             return String(localized: """
                 There is a barn beside the meadow's orchard. Get the pig that far and \
-                \(PigOutfit.wardrobe.count) outfits are hers to try on.
+                \(PigOutfit.free.count) outfits are hers to try on.
                 """)
         }
         return String(localized: """
