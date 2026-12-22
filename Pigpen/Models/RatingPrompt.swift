@@ -114,6 +114,9 @@ protocol RatingStore {
     func loadAskedOnVersion() -> String?
     func loadAskedOn() -> Date?
     func save(askedOnVersion: String, on day: Date)
+    /// Whether the one early second ask a week of mornings earns has been spent.
+    func loadHasAskedOnAWeek() -> Bool
+    func save(hasAskedOnAWeek: Bool)
 }
 
 /// The real thing: what the game has asked survives the app being closed, and survives a new
@@ -125,6 +128,7 @@ struct StoredRatingRecord: RatingStore {
     private static let streakKey = "pigpen.rating-streak"
     private static let versionKey = "pigpen.rating-asked-version"
     private static let askedKey = "pigpen.rating-asked-on"
+    private static let weekKey = "pigpen.rating-asked-on-a-week"
 
     private let defaults: UserDefaults
 
@@ -158,6 +162,10 @@ struct StoredRatingRecord: RatingStore {
         defaults.set(askedOnVersion, forKey: Self.versionKey)
         defaults.set(day, forKey: Self.askedKey)
     }
+
+    func loadHasAskedOnAWeek() -> Bool { defaults.bool(forKey: Self.weekKey) }
+
+    func save(hasAskedOnAWeek: Bool) { defaults.set(hasAskedOnAWeek, forKey: Self.weekKey) }
 }
 
 /// A record that forgets itself the moment it is put down.
@@ -165,11 +173,18 @@ final class RememberedRatingRecord: RatingStore {
     private var seen: RatingStanding?
     private var version: String?
     private var asked: Date?
+    private var askedOnAWeek: Bool
 
-    init(seen: RatingStanding? = nil, askedOnVersion: String? = nil, askedOn: Date? = nil) {
+    init(
+        seen: RatingStanding? = nil,
+        askedOnVersion: String? = nil,
+        askedOn: Date? = nil,
+        hasAskedOnAWeek: Bool = false
+    ) {
         self.seen = seen
         self.version = askedOnVersion
         self.asked = askedOn
+        self.askedOnAWeek = hasAskedOnAWeek
     }
 
     func loadSeen() -> RatingStanding? { seen }
@@ -181,6 +196,9 @@ final class RememberedRatingRecord: RatingStore {
         version = askedOnVersion
         asked = day
     }
+
+    func loadHasAskedOnAWeek() -> Bool { askedOnAWeek }
+    func save(hasAskedOnAWeek: Bool) { askedOnAWeek = hasAskedOnAWeek }
 }
 
 /// Whatever it is that actually raises Apple's own rating prompt.
@@ -190,18 +208,26 @@ final class RememberedRatingRecord: RatingStore {
 /// unlike a notification, a rating prompt cannot be taken back down or counted afterwards.
 @MainActor
 protocol ReviewRequester {
-    /// Asks for the prompt. Whether anything appears is Apple's to decide and nothing here can
-    /// find out: the phone shows it three times a year at the very most, and says nothing
-    /// either way. So this returns nothing, and the game treats having asked as the outcome.
-    func request()
+    /// Asks for the prompt, and answers whether there was a window to ask in. Whether anything
+    /// then appears is Apple's to decide and nothing here can find out: the phone shows it
+    /// three times a year at the very most, and says nothing either way. So a yes means Apple
+    /// was asked and no more, and the game treats that as the outcome.
+    func request() -> Bool
 }
 
 /// A requester that writes the asking down in a ledger instead of raising anything.
 @MainActor
 final class RememberedReviews: ReviewRequester {
     private(set) var timesAsked = 0
+    /// Whether there is a window to ask in. A test takes it away to stand the game up on a
+    /// phone still drawing its first screen.
+    var hasAWindow = true
 
-    func request() { timesAsked += 1 }
+    func request() -> Bool {
+        guard hasAWindow else { return false }
+        timesAsked += 1
+        return true
+    }
 }
 
 /// When the game asks a player what they think of it, and how rarely.
@@ -227,6 +253,10 @@ final class RememberedReviews: ReviewRequester {
 /// - **Never twice on one version, and never inside four months.** Apple allows three a year
 ///   and counts them itself; this is the game keeping well inside that rather than spending
 ///   the allowance on somebody who has already said their piece.
+/// - **But once, sooner, on a week of mornings.** Most first asks land in a player's first few
+///   days, which leaves the ones who stay unasked through the months they like the game best.
+///   So a run of a week may ask again after six weeks rather than four months — on a newer
+///   version still, and one time only for any player.
 /// - **Never over anything.** The title screen at rest is where it happens, with the puzzle
 ///   finished and the map behind them — never over a board, a film, or the one sheet that
 ///   offers the morning reminder.
@@ -249,12 +279,20 @@ final class RatingPrompt {
     /// waved the prompt away has forgotten it before it can come round again.
     static let quietDays = 120
 
+    /// The run of days that may ask again early, and how long it waits instead. Counted: of the
+    /// players with a fortnight of dailies behind them nearly nine in ten had been asked
+    /// already, about half of all asks having gone out within a day of the first launch.
+    static let aWeek = 7
+    static let quietDaysOnAWeek = 45
+
     /// The marks as they stood the last time the game looked, or nothing on a phone it has
     /// never looked at.
     private(set) var seen: RatingStanding?
     /// The version the player was last asked on, if they have been asked at all.
     private(set) var askedOnVersion: String?
     private(set) var askedOn: Date?
+    /// Whether the one early ask a week of mornings earns has been spent.
+    private(set) var hasAskedOnAWeek: Bool
 
     private let store: any RatingStore
     private let reviews: any ReviewRequester
@@ -273,6 +311,7 @@ final class RatingPrompt {
         self.seen = store.loadSeen()
         self.askedOnVersion = store.loadAskedOnVersion()
         self.askedOn = store.loadAskedOn()
+        self.hasAskedOnAWeek = store.loadHasAskedOnAWeek()
     }
 
     // MARK: - Where things stand
@@ -284,9 +323,21 @@ final class RatingPrompt {
     /// way round: the cost of a prompt withheld is nothing, and the cost of one too many is a
     /// player who came back to be asked again.
     func isDue(now: Date = Date()) -> Bool {
+        isQuietOver(after: Self.quietDays, now: now)
+    }
+
+    /// Whether a week of mornings may ask ahead of the four months: a run that has just grown
+    /// and is a week or more, six weeks clear of the last ask, and never done for this player
+    /// before.
+    private func isDueOnAWeek(from seen: RatingStanding, to standing: RatingStanding, now: Date) -> Bool {
+        !hasAskedOnAWeek && standing.streak > seen.streak && standing.streak >= Self.aWeek
+            && isQuietOver(after: Self.quietDaysOnAWeek, now: now)
+    }
+
+    private func isQuietOver(after days: Int, now: Date) -> Bool {
         guard askedOnVersion != version else { return false }
         guard let askedOn else { return true }
-        return now.timeIntervalSince(askedOn) >= TimeInterval(Self.quietDays) * 24 * 60 * 60
+        return now.timeIntervalSince(askedOn) >= TimeInterval(days) * 24 * 60 * 60
     }
 
     /// The moment two standings have between them: a mark that has risen since the game last
@@ -313,31 +364,55 @@ final class RatingPrompt {
     /// game has looked at is a rise it has had its chance at. Anything else would leave a
     /// player who held a world during a quiet spell standing on a moment that never goes stale,
     /// to be asked the instant the spell was up.
+    ///
+    /// The one exception is a prompt there was no window to raise in, which is a phone still
+    /// drawing the screen rather than a player who has been asked. Nothing is written down for
+    /// that, so the moment is still there on the next visit.
     @discardableResult
     func look(at standing: RatingStanding, now: Date = Date()) -> RatingMoment? {
-        defer { remember(standing) }
-
         // Nothing written down means nobody has looked yet. Whatever the player has to show
         // for themselves arrived before the game was watching — a reinstall, a restore, or an
         // update from a version that did not keep this — and none of that is a moment.
-        guard let seen else { return nil }
-        guard let moment = Self.moment(from: seen, to: standing), isDue(now: now) else { return nil }
+        guard let seen else {
+            remember(standing)
+            return nil
+        }
 
-        ask(at: moment, now: now)
+        let moment: RatingMoment
+        let isEarly: Bool
+        if let risen = Self.moment(from: seen, to: standing), isDue(now: now) {
+            moment = risen
+            isEarly = false
+        } else if isDueOnAWeek(from: seen, to: standing, now: now) {
+            moment = .runOfDays
+            isEarly = true
+        } else {
+            remember(standing)
+            return nil
+        }
+
+        guard ask(now: now) else { return nil }
+        if isEarly {
+            hasAskedOnAWeek = true
+            store.save(hasAskedOnAWeek: true)
+        }
+        remember(standing)
         return moment
     }
 
-    /// Raises the prompt, and writes the asking down before raising it rather than after.
+    /// Asks for the prompt, and writes the asking down if there was a window to ask in.
     ///
-    /// That order is deliberate. The phone may well show nothing — the allowance is spent, or
-    /// Apple simply decides not to — and there is no way to find out which. A game that waited
-    /// to hear back before writing anything down would ask again on the next high point, and
-    /// again on the one after that, on the strength of never having seen a thing.
-    private func ask(at moment: RatingMoment, now: Date) {
+    /// Written down on Apple having been asked, not on anything having appeared. The phone may
+    /// well show nothing — the allowance is spent, or Apple simply decides not to — and there
+    /// is no way to find out which. A game that waited to hear that before writing anything
+    /// down would ask again on the next high point, and again on the one after that, on the
+    /// strength of never having seen a thing.
+    private func ask(now: Date) -> Bool {
+        guard reviews.request() else { return false }
         askedOnVersion = version
         askedOn = now
         store.save(askedOnVersion: version, on: now)
-        reviews.request()
+        return true
     }
 
     private func remember(_ standing: RatingStanding) {
