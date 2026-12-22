@@ -73,6 +73,42 @@ pig,puzzle,logic,cozy,daily,brain,fence,farm,grid,relax,casual,pen,animal,board,
 **What's New** — one entry per shipped version, newest first, each written to be read by a
 player deciding whether to update. As the listing's version history has them:
 
+For 1.7, in the three languages the listing has:
+
+> Yesterday's daily puzzle is now free! Missed a day? Finish it the next day and your streak
+> carries on.
+>
+> Daily puzzles now earn Pig new outfits: a Lucky Clover at 7, a Bell at 30 and a pair of
+> Wings at 100. Puzzles you've already finished on time count too.
+>
+> Plus a round of improvements and fixes.
+
+> Das Tagesrätsel von gestern ist jetzt kostenlos! Einen Tag verpasst? Löse es am nächsten
+> Tag, und deine Serie geht weiter.
+>
+> Mit Tagesrätseln verdienst du jetzt neue Kostüme für Pig: einen Glücksklee nach 7, ein
+> Glöckchen nach 30 und ein Paar Flügel nach 100. Rätsel, die du schon rechtzeitig gelöst
+> hast, zählen mit.
+>
+> Dazu eine Runde Verbesserungen und Fehlerbehebungen.
+
+> Вчерашняя головоломка дня теперь бесплатна! День пропущен? Пройди её на следующий, и серия
+> продолжится.
+>
+> За головоломки дня Pig теперь получает новые наряды: счастливый клевер за 7, колокольчик
+> за 30 и крылья за 100. Головоломки, уже пройденные вовремя, тоже считаются.
+>
+> А ещё улучшения и исправления.
+
+For 1.6:
+
+> Pigpen now speaks German!
+>
+> Sharing your daily puzzle is now one tap: hold your pen and press Share your score to send
+> your stars, score and time to a friend, with no spoilers.
+>
+> Reminders are also easier to set up, plus a round of improvements and fixes.
+
 For 1.4:
 
 > Improved Pigpen notifications!
