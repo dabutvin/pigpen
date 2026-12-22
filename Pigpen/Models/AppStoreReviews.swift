@@ -11,17 +11,19 @@ import UIKit
 ///
 /// There is nothing to configure and nothing to hand it. `AppStore.requestReview` knows which
 /// app is asking, keeps the count of how often it has been asked this year, and decides on its
-/// own whether to show anything at all — which is why `ReviewRequester.request` has nothing to
-/// return. A scene that is not foreground-active is one the prompt would be raised over
-/// nothing, so the ask is dropped rather than aimed at a window nobody is looking at.
+/// own whether to show anything at all — which is why `ReviewRequester.request` can say only
+/// that Apple was asked. A scene that is not foreground-active is one the prompt would be raised
+/// over nothing, so the ask is dropped, and said to be, rather than aimed at a window nobody is
+/// looking at.
 @MainActor
 struct SystemReviews: ReviewRequester {
-    func request() {
+    func request() -> Bool {
         let scene = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive }
-        guard let scene else { return }
+        guard let scene else { return false }
         AppStore.requestReview(in: scene)
+        return true
     }
 }
 

@@ -218,6 +218,8 @@ struct PigpenApp: App {
         case dailyMilestone = "-daily-milestone"
         case postcard = "-postcard"
         case archive = "-archive"
+        case archiveFree = "-archive-free"
+        case archiveOffer = "-archive-offer"
         case settings = "-settings"
         case reminder = "-reminder"
         case titleFresh = "-title-fresh"
@@ -602,10 +604,33 @@ struct PigpenApp: App {
                 NoPuzzleView(date: Self.photographed)
             }
         case .archive:
+            // Bought, so the picture the store's screenshots are cut from has no word of
+            // the purchase in it.
             DailyArchiveView(
                 today: Self.photographed,
-                progress: .partWayThroughTheMonth(today: Self.photographed)
+                progress: .partWayThroughTheMonth(today: Self.photographed),
+                fullGame: .unlocked()
             )
+        case .archiveFree:
+            // The same month for a player who has not bought the game: the line under the
+            // calendar says which days are theirs.
+            DailyArchiveView(
+                today: Self.photographed,
+                progress: .partWayThroughTheMonth(today: Self.photographed),
+                fullGame: .locked()
+            )
+        case .archiveOffer:
+            // And that month with a day before yesterday tapped: the offer, leading with
+            // the days rather than the levels.
+            DailyArchiveView(
+                today: Self.photographed,
+                progress: .partWayThroughTheMonth(today: Self.photographed),
+                fullGame: .locked()
+            )
+            .sheet(isPresented: .constant(true)) {
+                FullGameOffer(fullGame: .locked(), source: .archive, asks: .empty())
+                    .presentationDetents([.large])
+            }
         case .settings:
             // With a fortnight of days complete as well, so the card behind the gear
             // has the dailies to say something about and the clear button has all

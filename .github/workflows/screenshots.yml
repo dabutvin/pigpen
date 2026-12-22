@@ -99,9 +99,9 @@ jobs:
           # the same board rather than two rolls of the dice. `-universe`, `-map`,
           # `-woods-map`, `-woods-rationed`, `-wait-offer`, `-peak-map`, `-city-map`, `-puzzle`, `-beaten`,
           # `-orchard`, `-sour`, `-boss`, `-truffles`, `-embers`, `-pies`, `-tutorial`, `-daily`,
-          # `-archive`, `-title`, `-title-fresh`, `-settings`, `-reminder`, `-toll`, `-barn-map`,
-          # `-barn`, `-barn-earned`, `-dressed-board`, `-dressed-title`, `-daily-held`,
-          # `-daily-milestone`, `-postcard`, `-record` and
+          # `-archive`, `-archive-free`, `-archive-offer`, `-title`, `-title-fresh`, `-settings`,
+          # `-reminder`, `-toll`, `-barn-map`, `-barn`, `-barn-earned`, `-dressed-board`,
+          # `-dressed-title`, `-daily-held`, `-daily-milestone`, `-postcard`, `-record` and
           # `-peak-record` are launch arguments the app understands, so the universe map,
           # every world's trail, the boards, the practice pen, the daily puzzle and its
           # archive, the settings sheet, the offer of a daily reminder, the card over a
@@ -222,11 +222,16 @@ jobs:
           # past every shot already in the gallery, with room left for an open branch's.
           capture 113 daily_held -daily-held
 
+          # The archive as a player who has not paid finds it, with the line under it that
+          # says which days are free, and the offer a day before yesterday raises over it.
+          capture 115 archive_free -archive-free
+          capture 117 archive_offer -archive-offer
+
           # The two halves of keeping at the daily puzzle: the pegs it hangs up at the foot of
           # the dressing barn, one of them still shut, and the held day's card on the day it
           # hangs one, which is that card with a line more to fit than the shot above.
-          capture 115 barn_earned -barn-earned
-          capture 117 daily_milestone -daily-milestone
+          capture 119 barn_earned -barn-earned
+          capture 121 daily_milestone -daily-milestone
 
           # The cut scenes are not photographed here. There are a hundred and fourteen
           # shots across the game's thirty-six films, every one of them stopped on a clock

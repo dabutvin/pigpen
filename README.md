@@ -1119,9 +1119,16 @@ A puzzle a day, on its own board, with a clock running on it.
   day still to come. The stars a day gave up sit under its square. It opens on the month
   you are in and turns back as far as the first day the book has, however many years ago
   that was — a daily does not expire when the year it belongs to does.
-- **Nothing here unlocks anything.** The meadow is a trail, where one stop opens the next.
+- **Nothing here unlocks a puzzle.** The meadow is a trail, where one stop opens the next.
   The archive is a calendar: a week missed is a week of squares nobody has washed gold
   rather than a wall, and the only thing shut is tomorrow — until it is today.
+- **Today and yesterday are free.** The calendar opens for everybody, and those two days play
+  for everybody; tapping any day before them without the full game raises the offer of it,
+  which leads with the days rather than the levels. Yesterday used to be behind the wall as
+  well, which asked a player to buy the archive without ever having played a day out of it. The
+  line under the calendar says which days are free until the game is bought. The rule is
+  `DailyAlmanac.isBehindTheWall`, and `DailyAlmanacTests` pins it. A reminder or a friend's
+  link opens the day it names either way.
 - **The whole year ships with the game.** The puzzles are not fetched: tomorrow's board is
   already on the phone the day the game is installed, and what keeps it out of reach is a
   rule rather than a gap. A player who puts the clock forward can walk into next week, and
@@ -1142,10 +1149,9 @@ A puzzle a day, on its own board, with a clock running on it.
   visits used to end half a minute later on the card that said the day was done; the ones
   that carried on to the trail were the ones that stayed for an hour. So today's card, opened
   from the title screen, leads with *Continue* and the name of the world Play would carry on
-  in — the meadow, or the furthest world open — over *Done*. A player who owns the archive and
-  has not held yesterday is offered *Yesterday's puzzle* beside it; one who has not bought
-  the game is not, since yesterday is behind the wall for them and a button that opens an
-  offer on the card that just congratulated them is one ask too many.
+  in — the meadow, or the furthest world open — over *Done*. A player who has
+  not held yesterday is offered *Yesterday's puzzle* beside it, whether or not they have bought
+  the game, since yesterday is free. Held the morning after, it still counts towards the run.
 <a id="days-that-add-up"></a>
 - **Days add up, whether or not they are in a row.** At seven, thirty and a hundred daily
   puzzles held on time, a new outfit goes up in the [dressing barn](#the-dressing-barn): a lucky
@@ -1776,11 +1782,16 @@ never in its own words.
   asked before the game has drawn twice.
 - **Never twice about one version, and never inside four months.** Apple allows three a year and
   counts them itself; this is the game keeping well inside that rather than spending the
-  allowance on somebody who has already said their piece. The asking is written down *before*
-  the prompt is raised, because the phone may well show nothing — the allowance is spent, or
-  Apple simply decides not to — and says nothing either way. A game that waited to hear back
-  before writing anything down would ask again on the next high point, and the one after that,
-  on the strength of never having seen a thing.
+  allowance on somebody who has already said their piece. The asking is written down once Apple
+  has been asked, whatever comes of it, because the phone may well show nothing — the allowance
+  is spent, or Apple simply decides not to — and says nothing either way. A game that waited to
+  hear back before writing anything down would ask again on the next high point, and the one
+  after that, on the strength of never having seen a thing. Only an ask with no window to be
+  made in, on a phone still drawing the screen, is not one: that moment is kept for next time.
+- **But once, sooner, on a week of mornings.** About half of the asks went out within a day of
+  a player's first launch, so the players who stayed had nearly all been asked before they had
+  much to say, and then left alone for four months. A run of seven days or more may ask again
+  after six weeks instead — still on a newer version, and one time only for any player.
 - **Never over anything.** It happens on the title screen at rest, with the board finished and
   the map behind them — never over a puzzle, a film, the archive or the settings sheet, and
   never over the one sheet that offers the morning reminder, which is a question the game gets
@@ -1976,9 +1987,9 @@ of the rest, and what remains is the listing agreeing with them:
       build** — left off, the map sells a thing the store has never heard of.
 - [ ] Review notes tell a reviewer the way to the money as well as the way around it: no
       account and no sign-in, every world in the build, and the purchase sheet one press past
-      **Archive** — the universe map raises it too, but only opens once the meadow boss is
-      beaten, which a reviewer will not have done. The notes are written out in the listing
-      doc.
+      **Archive**, on any day before yesterday — the universe map raises it too, but only
+      opens once the meadow boss is beaten, which a reviewer will not have done. The notes are
+      written out in the listing doc.
 
 ## Tech Stack
 
