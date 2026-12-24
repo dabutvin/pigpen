@@ -145,25 +145,63 @@ For 1.0.0:
 ## App Review Information
 
 Contact: a real first and last name, `support@pigpen.app`, and a phone number that answers.
-Sign-in required: **off** — there is no account in the game. Notes, as pasted:
+Sign-in required: **off** — there is no account in the game. Notes, as drafted for
+1.7.0:
 
-> Pigpen needs no account and no sign-in — there is nothing to log into, so there are no demo
-> credentials to give. Every world is in the build.
+> Note: the core gameplay is unchanged in this update. What is new: yesterday's daily puzzle
+> is now free alongside today's; three new cosmetic outfits for the pig are earned by
+> completing 7, 30 and 100 daily puzzles on time; the purchase sheet leads with past daily
+> puzzles when opened from the Archive; plus small fixes. Updated screen recording attached.
 >
-> The free part is the first world (Mudlark Meadow, nine puzzles and its boss), today's
-> and yesterday's daily puzzles, and one new level a day in every world after the first — a
-> level opened starts a 24-hour clock on the next. One non-consumable purchase, The Full Game
-> (com.pigpen.app.fullgame), removes the wait — every level in every world at once — and
-> opens every earlier day in the archive.
+> 1. Screen recording — Attached. Captured on a physical device (iPhone 14 Pro, iOS 26.6),
+> beginning at app launch and showing the tutorial, completing a puzzle, the daily puzzle, the
+> Archive, and the notification permission prompt raised from the reminder settings. The app
+> has no account registration, login or account deletion (there are no accounts), no
+> user-generated content and no tracking. The only permission it ever requests is the optional
+> notification permission shown in the recording.
 >
-> The quickest way to the purchase sheet on a fresh install: press Archive on the title
-> screen, then tap any day before yesterday. (It is also raised by tapping a level still on its
-> 24-hour clock up a world's trail, and by tapping a world on the universe map the trail
-> has not yet reached — but the universe map only opens once the meadow's boss is beaten.)
+> 2. Devices and operating systems tested — iPhone 14 Pro on iOS 26.6 and iPhone 15 Pro on iOS
+> 26.6. In addition, automated unit tests run on an iPhone simulator, and the main screens are
+> captured on iPhone and iPad simulators for review.
 >
-> The game plays offline. Analytics are anonymous (TelemetryDeck), can be turned off under
-> Settings → Privacy, and the app never tracks — which is why it asks for no tracking
-> permission.
+> 3. Functions and target audience — Pigpen is a casual single-player puzzle game. Each level
+> gives the player a grid, a pig and a fixed budget of fence pieces; the goal is to enclose
+> the pig, scoring points for the ground, apples and hazards the pen contains. It has 108
+> levels across twelve themed worlds plus one new calendar-based puzzle each day. The audience
+> is general/all ages (rated 4+): players who enjoy short, self-contained logic puzzles. The
+> game is offline and ad-free, with no account and no data linked to a person.
+>
+> 4. Setup and access — None required. There is no sign-in and no sample files; every feature
+> is in the build and works offline immediately after install. The first launch opens a short
+> interactive tutorial; Play starts the first world; the daily puzzle is on the title screen.
+>
+> 5. External services — The core game uses none: all puzzles ship inside the app. The only
+> integrations are (a) Apple's StoreKit for the single in-app purchase, and (b) TelemetryDeck,
+> an anonymous, opt-out analytics service (Settings → Privacy; no advertising identifier,
+> nothing linked to a user, matching the privacy labels). Daily reminders are local
+> notifications; no push server is involved. No AI services, data providers or authentication
+> services are used.
+>
+> 6. Regional differences — None. The app works identically in all territories, the daily
+> puzzle is the same for every player, and all content ships in the binary. It is available in
+> English, German and Russian.
+>
+> 7. Regulated industry / third-party material — Not applicable. The app operates in no
+> regulated industry, and all content (art, code, puzzles, text) is original first-party work
+> with no protected third-party material.
+>
+> 8. In-App Purchase — One non-consumable, "The Full Game" (com.pigpen.app.fullgame, $3.99): a
+> one-time payment that opens every level in every world at once and every past day in the
+> Archive. No subscriptions, no consumables. The free download includes the entire first world
+> (nine levels, the last being its boss), today's and yesterday's daily puzzles, and one new
+> level a day in the later worlds. To reach the purchase sheet on a fresh install: tap the
+> daily puzzle archive on the title screen, then tap any day BEFORE YESTERDAY (today and
+> yesterday open for free). The sheet shows the price and "Restore a purchase". It also
+> appears when tapping a level still on its 24-hour wait, or a world not yet reached on the
+> universe map, which opens after the first world's boss is beaten.
+
+The opening note and the screen recording are per release: rewrite the one and record the other
+on the build being submitted. The notes field holds 4,000 characters.
 
 ## The purchase
 
