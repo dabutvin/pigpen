@@ -97,7 +97,7 @@ struct DailyPostcard: Identifiable, Sendable {
     // MARK: - Where it points
 
     /// The day's own address, which opens the game on that board on a phone that has it and
-    /// the site on one that does not.
+    /// the same board in a browser on one that does not.
     var link: URL { DayLink.url(for: date) }
 
     /// The same address as it is printed along the bottom of the card. No scheme in front of
@@ -132,8 +132,8 @@ struct DailyPostcard: Identifiable, Sendable {
     /// The address goes above the tally rather than under it, and stands between two dots,
     /// for the same reason twice: a chat that decides a message *is* a link builds a second
     /// bubble out of it — a picture of the website, under a picture of the card, under the
-    /// words — and what it goes on to show there is the front page, since a day's address
-    /// sends a browser to the front page. The dots are the cheap half of the experiment. They
+    /// words — and what it goes on to show there is the daily puzzle page's own card, which is
+    /// the same for every day. The dots are the cheap half of the experiment. They
     /// have a space either side of them, which matters: a dot up against the address would be
     /// read as part of it or as the end of it, and the thing has to stay a link that a finger
     /// can land on.

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pigpen daily puzzle — play today’s board</title>
+<meta name="description" content="One pig, one field, a handful of fence pieces. Fence her in with as much mud as you can. Play today’s Pigpen puzzle free in your browser.">
+<!-- This one file answers for /daily and for every /day/<date>, so it names no address of its
+     own: an og:url here would have every day's link filed as the same link. -->
+<meta property="og:title" content="Can you pen the pig? Play today’s Pigpen puzzle">
+<meta property="og:description" content="One pig, one field, a handful of fence pieces. How big a pen can you build? Free, in your browser, no sign-up.">
+<meta property="og:image" content="https://pigpen.app/img/daily-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Pigpen sign beside a field with a pig on it, a lake, two apples and a run of wooden fencing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pigpen">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Safari offers the app across the top of the page, as it does on the front page. -->
+<meta name="apple-itunes-app" content="app-id=6798006772">
+<!-- From the root, all of it: the page is served from under /day/ as well as from /daily. -->
+<link rel="stylesheet" href="/pigpen.css">
+<link rel="stylesheet" href="/play/daily.css">
+<link rel="modulepreload" href="/play/almanac.js">
+<link rel="modulepreload" href="/play/calendar.js">
+<link rel="modulepreload" href="/play/field.js">
+<link rel="modulepreload" href="/play/rules.js">
+<link rel="modulepreload" href="/play/store.js">
+<link rel="modulepreload" href="/play/words.js">
+<script type="module" src="/play/daily.js"></script>
+</head>
+<body class="daily">
+
+<header class="bar">
+  <a href="/"><img src="/img/wordmark.png" width="1221" height="460" alt="Pigpen"></a>
+  <h1 id="day">Daily puzzle</h1>
+</header>
+
+<main>
+
+<noscript>
+  <div class="card">
+    <h2>This page needs JavaScript</h2>
+    <p>The board is drawn with it. <a href="/">Read about the game</a> instead, or get the app.</p>
+  </div>
+</noscript>
+
+<div id="game">
+  <p class="how">Tap or drag to fence Pig in. Bigger pens score more.</p>
+
+  <div id="count" class="rack" role="img">
+    <span id="left"></span>
+    <span class="of"><b>Left</b><span id="budget"></span></span>
+    <span id="rack"></span>
+  </div>
+
+  <div id="board" role="group">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div id="pig" aria-hidden="true"><span id="pig-face">🐷</span></div>
+    <div id="tiles"></div>
+    <span id="callout" aria-hidden="true"></span>
+  </div>
+
+  <div id="building">
+    <div class="corrections">
+      <p id="tally"></p>
+      <button type="button" id="undo" class="plain">Undo</button>
+      <button type="button" id="clear" class="plain">Clear</button>
+    </div>
+    <button type="button" id="release" class="chunky clay">Release the pig</button>
+  </div>
+
+  <section id="verdict" class="card" aria-labelledby="headline" hidden>
+    <div id="stars" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2.2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.4l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg>
+    </div>
+    <h2 id="headline" tabindex="-1"></h2>
+    <p id="detail"></p>
+    <button type="button" id="fix" class="chunky">Keep building</button>
+    <div id="held">
+      <div class="staying">
+        <button type="button" id="over" class="chunky quiet">Start over</button>
+        <button type="button" id="bigger" class="chunky">Go bigger</button>
+      </div>
+      <button type="button" id="share" class="chunky clay">Share your score</button>
+      <p id="shared" role="status"></p>
+      <textarea id="letter" rows="3" readonly aria-label="Your score, to copy" hidden></textarea>
+      <p class="pitch-app">Keep your streak and play the archive in the app.</p>
+      <a class="chunky" data-app-store href="/">Get it on the App Store</a>
+    </div>
+  </section>
+
+  <p id="said" class="unseen" role="status"></p>
+</div>
+
+<section id="note" class="card" hidden>
+  <h2 id="note-title"></h2>
+  <p id="note-words"></p>
+  <a id="note-today" class="chunky clay" href="/daily">Play today’s puzzle</a>
+  <a id="note-app" class="chunky" data-app-store href="/">Get it on the App Store</a>
+</section>
+
+</main>
+
+<footer>
+  <p>
+    <a href="/">About Pigpen</a> · <a href="/daily">Today’s puzzle</a> ·
+    <a href="/support.html">Support</a> · <a href="/privacy.html">Privacy policy</a>
+  </p>
+</footer>
+
+</body>
+</html>

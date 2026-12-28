@@ -1,0 +1,392 @@
+/* The daily puzzle's own furniture, over the cream and post-brown in pigpen.css. The board is
+   the screen, so everything round it is kept as low as it will go: on a small phone the whole
+   go, from the instructions to the button that ends it, is meant to fit without scrolling. */
+
+.daily {
+  /* Lettering on painted wood. The paint does not change after dark, so this does not. */
+  --chalk: #fdf2de;
+  --clay: #b8604a;
+  --gold: #fac754;
+  padding: 0 12px 40px;
+}
+
+.daily main,
+.daily .bar {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.daily [hidden] { display: none !important; }
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.daily .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 2px;
+}
+
+.bar a { flex: none; }
+
+.bar img {
+  display: block;
+  width: auto;
+  height: 34px;
+}
+
+.bar h1 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-align: right;
+  text-transform: none;
+}
+
+.how {
+  margin: 2px 0 6px;
+  /* One line on the narrowest phone there is, which means letting the phone set the size. */
+  font-size: min(0.95rem, 3.8vw);
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* The budget, as a rack of pieces with the spent ones taken off it. */
+
+.rack {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto 8px;
+  padding: 3px 12px;
+  background: var(--cream);
+  border: 1px solid rgb(69 44 26 / 0.2);
+  border-radius: 14px;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.16);
+}
+
+#left {
+  min-width: 1.2ch;
+  font-size: 1.7rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.of {
+  display: grid;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.of b { text-transform: uppercase; }
+
+.spent #left,
+.spent .of b { color: var(--barn); }
+
+#rack {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  height: 24px;
+  margin-left: 8px;
+}
+
+#rack i {
+  flex: 0 1 10px;
+  background: linear-gradient(90deg, #dabb92 34%, #c79963 34%);
+  clip-path: polygon(50% 0, 100% 22%, 100% 100%, 0 100%, 0 22%);
+}
+
+#rack .used { background: rgb(158 107 61 / 0.25); }
+
+/* The board */
+
+#board {
+  position: relative;
+  /* As wide as the page, unless that would push the button that ends the go off the bottom of
+     the screen; and never so small on a short one that a tile cannot be hit. */
+  width: min(100%, max(18rem, calc((100vh - 17.5rem) * var(--columns, 1) / var(--rows, 1))));
+  width: min(100%, max(18rem, calc((100svh - 17.5rem) * var(--columns, 1) / var(--rows, 1))));
+  aspect-ratio: var(--columns, 1) / var(--rows, 1);
+  margin: 0 auto;
+  border-radius: calc(var(--cell, 36px) * 0.3);
+  box-shadow: 0 6px 12px rgb(0 0 0 / 0.26);
+  cursor: pointer;
+  /* A finger on the board is building. Without this it would be scrolling. */
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#field,
+#tiles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#tiles {
+  display: grid;
+  grid-template: repeat(var(--rows), 1fr) / repeat(var(--columns), 1fr);
+}
+
+/* What is seen is the canvas. These are for keys, and for whoever is being read to. */
+.tile {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+  touch-action: none;
+}
+
+.tile:focus { outline: none; }
+
+.tile:focus-visible {
+  z-index: 1;
+  border-radius: 8px;
+  outline: 3px solid #452c1a;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--chalk);
+}
+
+#pig {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: calc(100% / var(--columns, 1));
+  height: calc(100% / var(--rows, 1));
+  pointer-events: none;
+}
+
+#pig-face {
+  font-size: calc(var(--cell, 36px) * 0.74);
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3));
+}
+
+#callout {
+  position: absolute;
+  color: var(--chalk);
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.9), 0 0 2px rgb(0 0 0 / 0.8);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+/* Under the board */
+
+.corrections {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+#tally {
+  flex: 1;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.daily button,
+.daily .chunky { font-family: inherit; }
+
+.plain {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--post);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.plain:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.chunky {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 6px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #8f5f35;
+  box-shadow: 0 5px 0 #6b4525;
+  color: var(--chalk);
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.chunky:hover {
+  color: var(--chalk);
+  filter: brightness(1.06);
+}
+
+.chunky:active {
+  box-shadow: 0 1px 0 #6b4525;
+  transform: translateY(4px);
+}
+
+.chunky.clay {
+  background: var(--clay);
+  box-shadow: 0 5px 0 #84402e;
+}
+
+.chunky.clay:active { box-shadow: 0 1px 0 #84402e; }
+
+.chunky.quiet {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--rail);
+  color: var(--post);
+}
+
+.chunky:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.daily :is(.chunky, .plain):focus-visible {
+  outline: 3px solid var(--post);
+  outline-offset: 2px;
+}
+
+/* The verdict, and the note an address with no board behind it gets */
+
+.daily .card {
+  margin: 12px 0 0;
+  padding: 14px;
+  text-align: center;
+  scroll-margin: 8px;
+}
+
+#stars svg {
+  width: 30px;
+  height: 30px;
+  margin: 0 1px;
+  fill: none;
+  stroke: var(--post);
+  stroke-linejoin: round;
+  stroke-opacity: 0.35;
+  stroke-width: 1.4;
+}
+
+#stars .won {
+  fill: var(--gold);
+  stroke-opacity: 0.6;
+}
+
+.daily .card h2 {
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+#headline { color: var(--clover); }
+#headline:focus { outline: none; }
+.escaped #headline { color: var(--barn); }
+
+#detail,
+#note-words {
+  margin: 0 0 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#note .chunky + .chunky,
+#held > .chunky { margin-top: 12px; }
+
+.staying {
+  display: flex;
+  gap: 10px;
+}
+
+.staying .chunky { margin: 0; }
+
+#shared,
+.pitch-app {
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+#shared:empty { display: none; }
+
+#letter {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid var(--rail);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--post);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.daily footer {
+  margin-top: 28px;
+  text-wrap: balance;
+}
+
+/* What moves, for anybody who has not asked for things to keep still */
+
+@keyframes shake {
+  25%, 75% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+}
+
+@keyframes rise {
+  0% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -190%); }
+}
+
+/* The same words, held where they are and then taken away. */
+@keyframes hold {
+  0%, 99% { opacity: 1; }
+}
+
+@keyframes hop {
+  40% { transform: translateY(-34%) scale(0.95, 1.1); }
+}
+
+.rising { animation: hold 1.1s linear; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rising { animation: rise 1.1s ease-out; }
+  .shaking { animation: shake 0.3s ease-in-out; }
+  .hopping { animation: hop 0.4s ease-out; }
+}

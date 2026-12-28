@@ -5,15 +5,15 @@ import Foundation
 /// `https://pigpen.app/day/2026-04-22` is what the bottom of a postcard says. On a phone with
 /// the game on it the address opens the game on that day's board — it is a universal link,
 /// claimed by the associated-domains entitlement and vouched for by the file the site serves
-/// at `/.well-known/apple-app-site-association` — and on a phone without it the address opens
-/// the site, where the App Store button is. One link, and the best thing it can do for
+/// at `/.well-known/apple-app-site-association` — and anywhere else the address opens the
+/// site's own copy of that day's board, to be played in the browser. One link, and the best thing it can do for
 /// whoever taps it.
 ///
 /// The day is read back out of the path the way a tapped reminder's is read out of its
 /// identifier: nothing is carried but the date, so there is nothing for it to disagree with.
 enum DayLink {
     /// Where the days hang off the host: `/day/<date>`. Named once here and nowhere else in
-    /// the app; the site's association file and its redirect name the same path, and
+    /// the app; the site's association file and its rewrite name the same path, and
     /// `DayLinkTests` holds the three to each other.
     static let folder = "day"
 

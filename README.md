@@ -1173,7 +1173,7 @@ A puzzle a day, on its own board, with a clock running on it.
   gave up, what the pen came to and what it cost, the clock, the run of days, and the pig's
   word on it: *Pig has no notes*. Along the bottom the day's own address,
   `pigpen.app/day/2026-04-22`, which on a phone with the game on it opens that day's board
-  and on one without it opens the site, where the App Store button is. See
+  and on one without it plays the same board in the browser. See
   [A link into the app](#a-link-into-the-app). The words beside the picture carry that
   address, the stars, and an invitation — *Check out my Pigpen daily puzzle* — so a chat that
   takes both has something to tap as well as something to look at, says how the day went
@@ -1186,7 +1186,7 @@ A puzzle a day, on its own board, with a clock running on it.
   else is given. The address stands above the tally rather than under it, and between two
   dots, for the same reason twice: a chat that decides a message *is* a link builds a second
   bubble out of it — a picture of the website, under a picture of the card, under the words,
-  and the front page at that, since a day's address sends a browser to the front page. The
+  and the same picture for every day at that, since one page answers for all of them. The
   dots keep a space either side of them, since a dot up against the address would be read as
   part of it, and a link a finger cannot land on is the same as no link at all. The board on the card is a real `FieldView` rather than a drawing of one —
   nothing here knows how to paint a field, so a world repainted repaints every card with
@@ -1839,14 +1839,16 @@ there is no state anywhere else to keep in step with it.
 | File | Serves | Is |
 |---|---|---|
 | `index.html` | `pigpen.app` | The front page, for somebody who has not played it: what the game is, how a pen is scored, and what is in it |
+| `daily.html` | `pigpen.app/daily`, `pigpen.app/day/<date>` | The daily puzzle, played in the browser — see [The puzzle on the web](#the-puzzle-on-the-web) |
+| `play/` | `pigpen.app/play/…` | What that page is made of: its rules, its painter, its words, its styles, and its copy of the almanac |
 | `support.html` | `pigpen.app/support.html` | The support page: the common questions the settings sheet raises, and the address that reaches a person |
 | `privacy.html` | `pigpen.app/privacy.html` | The policy: what is kept on the phone, what the counting sends, and what the game never asks for |
 | `pigpen.css` | `pigpen.app/pigpen.css` | The cream and post-brown the pages share, so they read as the game rather than as a legal notice. Dark mode included, since half of any review is done on a phone that is in it |
 | `404.html` | Whatever the host points at it | Somewhere to land other than the host's own grey page |
 | `.well-known/apple-app-site-association` | `pigpen.app/.well-known/apple-app-site-association` | The site vouching for the app, so a day's address opens the game rather than the page — see [A link into the app](#a-link-into-the-app) |
 | `_headers` | Netlify reads it | Serves that file as JSON, which is the only way Apple will read it |
-| `_redirects` | Netlify reads it | Sends `/day/*` to the front page for a phone without the game, so a day's address is never a 404 |
-| `img/` | `pigpen.app/img/…` | The two shots on the front page, cut down from a run of the **App Store Assets** workflow, and the wordmark above them — `wordmark.png`, which `Tools/generate_wordmark.py` draws from the same numbers the title screen's own sticker is built from |
+| `_redirects` | Netlify reads it | Serves `daily.html` at `/daily` and at every `/day/<date>`, with the address left as it is |
+| `img/` | `pigpen.app/img/…` | The two shots on the front page, cut down from a run of the **App Store Assets** workflow; `daily-card.png`, the picture a chat draws for a link to the daily puzzle; and the wordmark above them — `wordmark.png`, which `Tools/generate_wordmark.py` draws from the same numbers the title screen's own sticker is built from |
 
 The front page is the marketing URL and the other two are the ones on the app's information
 page, which is why neither of them is the root: somebody arriving at pigpen.app from a link
@@ -1855,7 +1857,8 @@ All three reach the other two, so nobody lands on the wrong one and has to go ba
 
 Every link between the pages is relative, so nothing has to be rewritten for a different host,
 a staging domain or a subfolder — except in `404.html`, which asks for `/pigpen.css` from the
-root because a host can serve it from any depth.
+root because a host can serve it from any depth, and in `daily.html` and the links to it, for
+the same reason: it is served from under `/day/`.
 
 **The App Store button.** While the app is unreleased the front page carries a *Coming to the
 App Store* chip rather than a link, since a dead button on the page that vouches for the app
@@ -1865,10 +1868,10 @@ with the Apple ID out of App Store Connect.
 ### A link into the app
 
 `pigpen.app/day/2026-04-22` is a day's own address, and it is what the bottom of a postcard
-says. On a phone with the game on it the address opens the game on that day's board; on a
-phone without it, it opens the front page, where the App Store button is — and the front page
-carries Apple's smart banner, so Safari offers the app across the top of it. One link, and the
-best thing it can do for whoever taps it. It is a universal link, which is three things
+says. On a phone with the game on it the address opens the game on that day's board; anywhere
+else, it opens [the same board in the browser](#the-puzzle-on-the-web), on a page that carries
+Apple's smart banner, so Safari offers the app across the top of it. One link, and the best
+thing it can do for whoever taps it. It is a universal link, which is three things
 agreeing with each other:
 
 - **The app claims the domain.** `Pigpen/Resources/Pigpen.entitlements` carries
@@ -1895,10 +1898,11 @@ agreeing with each other:
   was here has a profile without it, and the archive fails at signing with a message naming
   the entitlement: re-run **Signing Setup** → `create` once.
 
-`site/_redirects` sends `/day/*` to the front page for anybody without the app, so the
-address is never a 404 — and a chat shows the front page's preview for it. `DayLinkTests`
+`site/_redirects` serves the daily puzzle's page at `/day/*` for anybody without the app. It is
+a rewrite rather than a redirect, so the day stays in the address for the page to read, and a
+chat shows that page's preview for it. `DayLinkTests`
 pins all of it: the address, what reads back out of it, and that the entitlement, the
-association file, the headers and the redirect all name the same host and path.
+association file, the headers and the rewrite all name the same host and path.
 
 **Publishing.** Netlify does it. The `pigpenapp` project builds from this repository with
 `site/` as its publish directory, so a merge to `main` is a deploy — nothing to upload,
@@ -1930,6 +1934,9 @@ Read a page before it goes anywhere:
 python3 -m http.server -d site 8000     # then open http://localhost:8000
 ```
 
+That server knows nothing of `_redirects`, so a day's address is a 404 on it. To follow one,
+`npx netlify-cli dev --offline --dir site` reads the file the way Netlify does.
+
 **Where the game points at them.** `SupportLinks` in `Pigpen/Models/SupportLinks.swift` holds
 the host and the two addresses, and nothing else in the app types one of these — moving the
 pages, or putting them on a different domain, is that one line. The game's own page on the App
@@ -1942,6 +1949,40 @@ words that say what is counted. Both go out through
 that both addresses are real HTTPS URLs on the host, that a file exists in `site/` for every
 page a button opens, that every page hands over the same email address the game prints, and
 that all three reach each other — so a typo fails the build rather than a submission.
+
+### The puzzle on the web
+
+`pigpen.app/daily` plays today's board in a browser, and `pigpen.app/day/2026-04-22` plays that
+day's, so a friend who taps a postcard without the game on their phone gets the puzzle rather
+than a page about it. It is the app's go at a daily with the clock, the wardrobe and the archive
+left off: the same boards, rules, scoring, words and field, and a way to the App Store on the
+card a held pen comes up with.
+
+- **Which days open.** Today and yesterday by the visitor's own clock, which are the app's free
+  days, and any day that has already begun somewhere in the world, so a link sent from Sydney in
+  the morning works in New York the evening before. Every other address gets a line saying why
+  and a button to today's board. The app is more generous with a link: it opens whichever past
+  day a link names. The gate is a rule rather than a gap, as it is in the app: the whole book is
+  in the file the page fetches.
+- **Where the boards come from.** `Tools/generate_web_dailies.py` copies the almanac out of
+  `DailyAlmanacData.swift` into `site/play/almanac.js`. Run it whenever the almanac is written
+  again, and commit both. The answers stay in `PigpenTests`; nothing in `site/` has them.
+- **What it keeps.** The fencing and the best score for each day, in the browser's own storage.
+  No cookies, no counting, and nothing asked of any other host.
+- **What it sends.** *Share your score* sends words: the stars, the score, the ask and the day's
+  address. The rainbow the app's postcard puts after a best pen's stars is left off, since beside
+  a score it says exactly what the most is.
+- **The App Store link** is `APP_STORE` in `site/play/daily.js`, once, for the day it wants a
+  campaign token on the end of it. The front page has its own.
+
+`rules.js`, `calendar.js` and `words.js` in `site/play/` know nothing about a page, and
+`WebTests/` runs them in Node with nothing to install. Every day's best wall is replayed through
+the rules and has to come to exactly its maximum, and the almanac has to match the app's line
+for line:
+
+```bash
+node --test WebTests/*.test.js
+```
 
 ### Before a submission
 
@@ -2334,7 +2375,7 @@ tag vX.Y.Z ──► release.yml ──► App Store Connect + GitHub Release
 
 | Workflow | Trigger | Action |
 |---|---|---|
-| `ci.yml` | PR to main, push to main | Build for simulator, no signing, then run the unit tests |
+| `ci.yml` | PR to main, push to main | Build for simulator, no signing, then run the unit tests; and beside it, on Linux, the web puzzle's own tests |
 | `screenshots.yml` | PR to main | Build, wake a simulator, capture the title screen, the tutorial, the universe map, all three world trails, six boards (including a thicket board of mushrooms and wilted flowers and a mountain board of coins and flames), the settings sheet, a daily board and its archive; then wake an iPad and capture eight of those again at a tablet's size; post/update a PR comment |
 | `testflight.yml` | Push to main | Archive, sign, upload to TestFlight |
 | `release.yml` | Tag `v*.*.*` | Archive with the tag's version, submit to App Store Connect, cut a GitHub Release |
@@ -2560,14 +2601,17 @@ Pigpen/
 PigpenTests/                     # Unit tests, including the generated daily almanac fixtures
 site/                            # Served at pigpen.app by Netlify on every merge; no build step
 ├── index.html                   # The front page: what the game is, and what is not in it
+├── daily.html                   # The daily puzzle in the browser, at /daily and /day/<date>
+├── play/                        # What that page runs on: rules, calendar, painter, styles, and the generated almanac
 ├── support.html                 # The support page, at the address the store listing gives
 ├── privacy.html                 # The privacy policy, at the address beside it
 ├── pigpen.css                   # The cream and post-brown the pages share
 ├── 404.html                     # Somewhere to land that is not the host's grey page
 ├── .well-known/                 # apple-app-site-association: the site vouching for the app, so a day's address opens it
 ├── _headers                     # Serves that file as JSON
-├── _redirects                   # Sends /day/* to the front page for a phone without the game
-└── img/                         # The two shots the front page stands on
+├── _redirects                   # Serves daily.html at /daily and at every day's address
+└── img/                         # The two shots the front page stands on, and the card a link to the daily draws
+WebTests/                        # The web puzzle's tests, in Node: every day replayed, and the almanac held to the app's
 docs/                            # The shots at the top of this README
 Tools/
 ├── generate_app_icon.py         # Redraws the app icon's first form, the pig face in code
@@ -2576,6 +2620,7 @@ Tools/
 ├── generate_sounds.py           # Synthesises every noise the game makes, and its one tune, and writes the WAVs
 ├── level_search.py              # Finds the best pen a map and budget allow, and what it asks
 ├── generate_dailies.py          # Writes a year of daily puzzles, and measures what each asks
+├── generate_web_dailies.py      # Copies the almanac into the web page that plays a day of it
 ├── check_localization.py        # Reads the Swift and the string catalog and says whether they agree
 ├── bootstrap_signing.py         # Creates/lists/revokes the signing certificate over the API
 ├── prepare_signing_secrets.sh   # Checks and encodes a certificate exported from a Mac
