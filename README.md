@@ -1968,7 +1968,26 @@ card a held pen comes up with.
   `DailyAlmanacData.swift` into `site/play/almanac.js`. Run it whenever the almanac is written
   again, and commit both. The answers stay in `PigpenTests`; nothing in `site/` has them.
 - **What it keeps.** The fencing and the best score for each day, in the browser's own storage.
-  No cookies, no counting, and nothing asked of any other host.
+  No cookies.
+- **What it counts.** Six signals, sent by `site/play/count.js` in the shape the game's own go
+  out in, to an app of their own in TelemetryDeck so that visitors here are never added to the
+  players there. `APP_ID` at the top of that file says which, and with nothing in it nothing is
+  sent. A visit is a random number held in memory and never stored, so these are visits and not
+  people: somebody back tomorrow is a new one. A browser sending Do Not Track or Global Privacy
+  Control is left out, and anywhere but `pigpen.app` counts as a test. `privacy.html` lists all
+  of it, and has to change when this does.
+
+  | Signal | Says |
+  |---|---|
+  | `Web.opened` | The page opened, and whether there was a board: `open`, `archive`, `ahead`, `unknown` or `missing` |
+  | `Web.begun` | The first piece laid, which is what makes a visitor a player |
+  | `Web.escaped` | The pig let go through a gap, and which go it was |
+  | `Web.held` | A pen that held: stars, score, whether it was the best there is, and which go |
+  | `Web.shared` | A score sent, by the share `sheet` or by `copy` |
+  | `Web.storeOpened` | The App Store button pressed |
+
+  Every one carries the `date`, whether it is `today`'s, the `address` (`day` for a shared link,
+  `daily` for the plain one), the `source` from `?from=`, the `referrer`'s host and the `device`.
 - **What it sends.** *Share your score* sends words: the stars, the score, the ask and the day's
   address. The rainbow the app's postcard puts after a best pen's stars is left off, since beside
   a score it says exactly what the most is.
@@ -1977,13 +1996,13 @@ card a held pen comes up with.
 - **The App Store link** is built in `site/play/appstore.js` as a campaign link, so App Store
   Connect can say what the page brings in. The campaign is `web-daily`, or `web-<source>` when the address ends
   `?from=<source>` (letters, digits and hyphens, twenty at most), so a post on Reddit links to
-  `pigpen.app/daily?from=reddit`. The source goes on that link and nowhere else: it is not
-  kept, and *Share your score* leaves it off. The front page and the banner Safari draws have
+  `pigpen.app/daily?from=reddit`. The source goes on that link and with the counts above: it is
+  not kept, and *Share your score* leaves it off. The front page and the banner Safari draws have
   links of their own, without a campaign.
 - **Who is offered the app.** An iPhone or iPad gets the button, a computer gets it with *for
   iPhone* on the end, and Android gets a line saying the app is iPhone only and to play here.
 
-`rules.js`, `calendar.js`, `words.js` and `appstore.js` in `site/play/` know nothing about a page, and
+`rules.js`, `calendar.js`, `words.js`, `appstore.js` and `count.js` in `site/play/` know nothing about a page, and
 `WebTests/` runs them in Node with nothing to install. Every day's best wall is replayed through
 the rules and has to come to exactly its maximum, and the almanac has to match the app's line
 for line:

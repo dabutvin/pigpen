@@ -5,6 +5,7 @@
 import { almanac } from './almanac.js';
 import { appStoreLink, deviceOf } from './appstore.js';
 import { dayAfter, dayAsked, minutesToNext, titleOf, today } from './calendar.js';
+import { counter, siteOf, sourceOf } from './count.js';
 import { fieldPainter } from './field.js';
 import {
   WORTH, allowedFences, canFence, readLevel, release, scoreOf, verdict, victoryLap,
@@ -25,6 +26,19 @@ offerTheApp();
 
 const asked = dayAsked(window.location.pathname, new Date());
 const level = asked.standing === 'open' ? levelOn(asked.day) : null;
+
+/** Counts a thing that happened. What goes with all of them is the day and how it was come by. */
+const count = counter({
+  date: asked.day ?? 'none',
+  today: asked.day === today(new Date()),
+  // A day's own address is what a shared score carries, so it tells a friend from a stranger.
+  address: window.location.pathname.startsWith('/day/') ? 'day' : 'daily',
+  source: sourceOf(window.location.search),
+  referrer: siteOf(document.referrer, window.location.hostname),
+  device: deviceOf(navigator),
+});
+count('Web.opened', { board: level ? 'open' : asked.standing === 'open' ? 'missing' : asked.standing });
+
 if (level) play(level);
 else turnAway(asked);
 
@@ -34,7 +48,10 @@ function offerTheApp() {
   for (const link of document.querySelectorAll('[data-app-store]')) {
     link.href = appStoreLink(window.location.search);
     if (device === 'desktop') link.textContent += ' for iPhone';
-    if (device !== 'android') continue;
+    if (device !== 'android') {
+      link.addEventListener('click', () => count('Web.storeOpened'));
+      continue;
+    }
 
     const instead = document.createElement('p');
     // It stands in for the button, so it comes and goes by the button's name.
@@ -98,6 +115,10 @@ function play(level) {
   let thrown = null;
   let frame = null;
   let clock = null;
+  /** Whether a piece has been laid this visit, which is what makes a visitor a player. */
+  let begun = false;
+  /** How many times the pig has been let go this visit. */
+  let goes = 0;
 
   // MARK: The board
 
@@ -252,6 +273,10 @@ function play(level) {
     if (fences === press.before) past.push(press.before);
     fences = new Set(fences);
     edit(fences);
+    if (!begun) {
+      begun = true;
+      count('Web.begun');
+    }
     reconsider();
   }
 
@@ -400,6 +425,13 @@ function play(level) {
   $('release').addEventListener('click', async () => {
     if (phase !== 'building' || press) return;
     phase = 'released';
+    goes += 1;
+    if (outcome.escaped) {
+      count('Web.escaped', { goes });
+    } else {
+      const { stars, isBest } = verdict(level, score);
+      count('Web.held', { stars, best: isBest, score, goes }, score);
+    }
     refresh();
     if (outcome.escaped) await walkOut();
     else await celebrate();
@@ -514,6 +546,7 @@ function play(level) {
     if (navigator.share) {
       try {
         await navigator.share({ text });
+        count('Web.shared', { by: 'sheet' });
         return;
       } catch (error) {
         // Backing out of the share sheet is an answer. Anything else is a sheet that did not
@@ -524,6 +557,7 @@ function play(level) {
     try {
       await navigator.clipboard.writeText(text);
       $('shared').textContent = 'Copied. Paste it to a friend.';
+      count('Web.shared', { by: 'copy' });
     } catch {
       $('shared').textContent = 'Copy this and send it to a friend:';
       $('letter').value = text;
