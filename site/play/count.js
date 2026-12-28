@@ -11,7 +11,7 @@
  * never added to the players there. Not a secret: anybody can read it here. Empty, nothing is
  * sent.
  */
-export const APP_ID = '';
+export const APP_ID = '1766C7E1-5886-4CFF-AE1A-8AE31280E6A8';
 
 /** The plain ingest address, the same one the game posts to. */
 export const ENDPOINT = 'https://nom.telemetrydeck.com/v2/';
