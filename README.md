@@ -1975,7 +1975,8 @@ card a held pen comes up with.
   sent. A visit is a random number held in memory and never stored, so these are visits and not
   people: somebody back tomorrow is a new one. A browser sending Do Not Track or Global Privacy
   Control is left out, and anywhere but `pigpen.app` counts as a test. `privacy.html` lists all
-  of it, and has to change when this does.
+  of it, and has to change when this does. A post that fails is kept in memory and sent again
+  with the next, for as long as the page is open.
 
   | Signal | Says |
   |---|---|
