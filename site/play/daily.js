@@ -6,7 +6,7 @@ import { almanac } from './almanac.js';
 import { dayAsked, titleOf, today } from './calendar.js';
 import { fieldPainter } from './field.js';
 import {
-  allowedFences, canFence, readLevel, release, scoreOf, verdict, victoryLap,
+  WORTH, allowedFences, canFence, readLevel, release, scoreOf, verdict, victoryLap,
 } from './rules.js';
 import { keep, recall } from './store.js';
 import { headline, scored, shareText, starsSaid, tally } from './words.js';
@@ -101,6 +101,22 @@ function play(level) {
 
   $('rack').append(...Array.from({ length: level.budget }, () => document.createElement('i')));
 
+  /** What is lying on the mud, by tile, each with what it is worth ready to be stamped on it. */
+  const treats = new Map();
+  [...level.tiles].forEach((kind, tile) => {
+    if (!WORTH[kind]) return;
+    const treat = document.createElement('div');
+    treat.className = `treat ${kind === 'a' ? 'apple' : 'skull'}`;
+    treat.style.gridArea = `${Math.floor(tile / columns) + 1} / ${(tile % columns) + 1}`;
+    const glyph = document.createElement('span');
+    glyph.textContent = kind === 'a' ? '🍎' : '☠️';
+    const worth = document.createElement('b');
+    worth.textContent = WORTH[kind] > 0 ? `+${WORTH[kind]}` : WORTH[kind];
+    treat.append(glyph, worth);
+    treats.set(tile, treat);
+  });
+  $('treats').append(...treats.values());
+
   const place = (row, column) => `translate(${column * 100}%, ${row * 100}%)`;
   const home = place(Math.floor(level.pig / columns), level.pig % columns);
   pig.style.transform = home;
@@ -156,6 +172,10 @@ function play(level) {
     $('clear').disabled = phase !== 'building' || fences.size === 0;
     $('release').disabled = phase !== 'building';
 
+    // One the wall has closed over steps back, and says what it has done to the score instead.
+    treats.forEach((treat, tile) => {
+      treat.classList.toggle('counted', !outcome.escaped && outcome.pen.has(tile));
+    });
     tiles.forEach((button, tile) => button.setAttribute('aria-label', called(tile)));
     paint();
   }

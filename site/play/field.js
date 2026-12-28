@@ -3,9 +3,11 @@
 // day in the app. The board keeps its daylight in dark mode, as it does there: it is the thing
 // being read rather than the thing being looked at.
 //
+// What stands on the field is not in here. The pig, the apples and the skulls are emoji, and
+// Safari on a phone centres a skull wrongly on a canvas, half a tile off its own shadow, where
+// it sets one in a page perfectly well. So they are in the page, over the top of this.
+//
 // It knows how a field looks and nothing about how one is played.
-
-import { WORTH } from './rules.js';
 
 const GROUND = ['rgb(245 235 212)', 'rgb(237 224 196)', 'rgb(219 204 173)'];
 const GRIT = 'rgb(184 161 128 / 0.35)';
@@ -20,8 +22,6 @@ const PEN = '250 199 84';
 const CREAM = '252 242 222';
 const BARN = 'rgb(179 69 56)';
 const GRASS = 'rgb(120 173 97)';
-
-const GLYPHS = { a: ['🍎', 0.58], x: ['☠️', 0.68] };
 
 /** The app's own seeded scatter, so the stones lie where they lie on the phone. */
 function scatter(seed) {
@@ -313,38 +313,6 @@ export function fieldPainter(canvas, level) {
     c.restore();
   }
 
-  /**
-   * An apple or a skull lying on the mud. One the wall has closed over falls back into the
-   * ground, and what it has done to the score is stamped on its tile instead.
-   */
-  function paintTreat({ kind, row, column }, counted) {
-    const c = context;
-    const [x, y] = [(column + 0.5) * cell, (row + 0.5) * cell];
-    const [glyph, scale] = GLYPHS[kind];
-    c.save();
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    c.globalAlpha = counted ? 0.3 : 1;
-    c.fillStyle = 'rgb(0 0 0 / 0.16)';
-    c.beginPath();
-    c.ellipse(x, y + cell * 0.29, cell * 0.26, cell * 0.07, 0, 0, Math.PI * 2);
-    c.fill();
-    c.fillStyle = '#000';
-    c.font = `${cell * scale}px sans-serif`;
-    c.fillText(glyph, x, y + cell * 0.04);
-
-    if (counted) {
-      c.globalAlpha = 1;
-      c.font = `800 ${cell * 0.4}px ui-rounded, "SF Pro Rounded", system-ui, sans-serif`;
-      c.shadowColor = 'rgb(0 0 0 / 0.75)';
-      c.shadowBlur = cell * 0.1 * density;
-      c.shadowOffsetY = cell * 0.03 * density;
-      c.fillStyle = `rgb(${CREAM})`;
-      c.fillText(WORTH[kind] > 0 ? `+${WORTH[kind]}` : `${WORTH[kind]}`, x, y);
-    }
-    c.restore();
-  }
-
   /** The way she got out: a line of steps from her tile to the rim, and an arrow over it. */
   function paintTrail({ route, exit: [down, across] }) {
     const c = context;
@@ -425,9 +393,6 @@ export function fieldPainter(canvas, level) {
     c.lineWidth = timber;
     c.stroke(rim(timber / 2));
 
-    for (const tile of each) {
-      if (GLYPHS[tile.kind]) paintTreat(tile, Boolean(pen?.has(tile.tile)));
-    }
     if (trail) paintTrail(trail);
     if (confetti !== null) paintConfetti(isBest, confetti);
   }
