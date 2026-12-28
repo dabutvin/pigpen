@@ -4,12 +4,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { PROVIDER, appStoreLink, campaign, deviceOf } from '../site/play/appstore.js';
+import { appStoreLink, campaign, deviceOf } from '../site/play/appstore.js';
 import { readLevel } from '../site/play/rules.js';
 import { almanac } from '../site/play/almanac.js';
 import { shareText } from '../site/play/words.js';
 
-const APP = 'https://apps.apple.com/app/id6798006772';
+const APP = 'https://apps.apple.com/app/apple-store/id6798006772';
 
 test('a visit counts under the source its address names', () => {
   assert.equal(campaign('?from=reddit'), 'web-reddit');
@@ -28,16 +28,8 @@ test('an address with no source, or one that is not a plain short name, is web-d
 });
 
 test('the link carries the provider, the campaign and nothing else', () => {
-  assert.equal(appStoreLink('', '123456'), `${APP}?pt=123456&ct=web-daily&mt=8`);
-  assert.equal(appStoreLink('?from=reddit&pt=9', '123456'), `${APP}?pt=123456&ct=web-reddit&mt=8`);
-});
-
-test('with no provider token the link is a plain one that still works', () => {
-  assert.equal(appStoreLink('?from=reddit', ''), APP);
-});
-
-test('the provider token is digits, or has not been filled in', () => {
-  assert.match(PROVIDER, /^\d*$/);
+  assert.equal(appStoreLink(''), `${APP}?pt=127781290&ct=web-daily&mt=8`);
+  assert.equal(appStoreLink('?from=reddit&pt=9'), `${APP}?pt=127781290&ct=web-reddit&mt=8`);
 });
 
 test('what is shared gives the day’s address and no source', () => {

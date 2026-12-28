@@ -4,14 +4,11 @@
 // brings and which post or postcard they came by. Apple does the counting, once somebody
 // follows it. Nothing here writes the source down or sends it anywhere of its own accord.
 
-const APP = 'https://apps.apple.com/app/id6798006772';
-
 /**
- * The provider token, the `pt` out of a campaign link App Store Connect has made. It is digits,
- * and it is not a secret: it is in every campaign link there is. Without it Apple files a
- * campaign under nobody, so while this is empty the link goes out plain.
+ * The link as App Store Connect makes it, up to the campaign. `pt` is the provider token, which
+ * says whose campaign it is. It is not a secret: it is in every campaign link there is.
  */
-export const PROVIDER = '';
+const APP = 'https://apps.apple.com/app/apple-store/id6798006772?pt=127781290';
 
 /**
  * The campaign a visit counts towards: `web-reddit` for an address ending `?from=reddit`, and
@@ -22,8 +19,8 @@ export function campaign(search) {
   return /^[A-Za-z0-9-]{1,20}$/.test(from) ? `web-${from}` : 'web-daily';
 }
 
-export function appStoreLink(search, provider = PROVIDER) {
-  return provider ? `${APP}?pt=${provider}&ct=${campaign(search)}&mt=8` : APP;
+export function appStoreLink(search) {
+  return `${APP}&ct=${campaign(search)}&mt=8`;
 }
 
 /**

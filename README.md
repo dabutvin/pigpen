@@ -1975,9 +1975,7 @@ card a held pen comes up with.
 - **What comes next.** Under a held pen on today's board, the wait until the visitor's own
   midnight: *Next puzzle in 5h 12m*. On any other day's board, a link to today's instead.
 - **The App Store link** is built in `site/play/appstore.js` as a campaign link, so App Store
-  Connect can say what the page brings in. `PROVIDER` there is the `pt` from any campaign link
-  App Store Connect has generated; while it is empty the link goes out plain and nothing is
-  counted. The campaign is `web-daily`, or `web-<source>` when the address ends
+  Connect can say what the page brings in. The campaign is `web-daily`, or `web-<source>` when the address ends
   `?from=<source>` (letters, digits and hyphens, twenty at most), so a post on Reddit links to
   `pigpen.app/daily?from=reddit`. The source goes on that link and nowhere else: it is not
   kept, and *Share your score* leaves it off. The front page and the banner Safari draws have
