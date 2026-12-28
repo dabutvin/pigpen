@@ -32,6 +32,9 @@ It writes two files, both generated and both committed:
     measured on, and what the day asks. `DailyAlmanacTests` replays every one of them, so a
     day can never promise a pen the map does not actually hold.
 
+The website plays the same boards out of a copy of the first one. Run
+`Tools/generate_web_dailies.py` afterwards, and commit what it writes along with these.
+
 Everything about a day comes out of `random.Random` seeded from the date, so days are
 independent and the work can be spread over as many cores as there are.
 """

@@ -20,6 +20,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The daily puzzle on the website: every day's best pen replayed through the page's own
+  # rules, and its book of days held to the app's. Plain Node with nothing to install, so it
+  # has an answer long before the Mac below has finished waking up.
+  web:
+    name: Web puzzle
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test
+        run: node --test WebTests/*.test.js
+
   build:
     name: Build
     runs-on: macos-26

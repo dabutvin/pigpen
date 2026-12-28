@@ -1,4 +1,7 @@
-# A day's address — the bottom of a postcard — opens the game on a phone that has it. On
-# one that does not, it lands here, and the front page is where the App Store button is.
-# A redirect rather than a rewrite, so the front page's relative links still resolve.
-/day/*  /  302
+# A day's address — the bottom of a postcard — opens the game on a phone that has it. On one
+# that does not, it lands on the web's own copy of the day's board, played in the browser.
+# A rewrite rather than a redirect, so the address keeps the day in it: the page reads the
+# date back out of its own path. Everything the page asks for is asked for from the root.
+/day/*  /daily.html  200
+# The same page with no day in the address, which is today's board wherever it is opened.
+/daily  /daily.html  200
