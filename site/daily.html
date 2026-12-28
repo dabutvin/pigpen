@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/pigpen.css">
 <link rel="stylesheet" href="/play/daily.css">
 <link rel="modulepreload" href="/play/almanac.js">
+<link rel="modulepreload" href="/play/appstore.js">
 <link rel="modulepreload" href="/play/calendar.js">
 <link rel="modulepreload" href="/play/field.js">
 <link rel="modulepreload" href="/play/rules.js">
@@ -88,7 +89,8 @@
       <button type="button" id="share" class="chunky clay">Share your score</button>
       <p id="shared" role="status"></p>
       <textarea id="letter" rows="3" readonly aria-label="Your score, to copy" hidden></textarea>
-      <p class="pitch-app">Keep your streak and play the archive in the app.</p>
+      <p id="next" hidden><span id="next-wait"></span><a id="next-today" href="/daily">Play today’s puzzle</a></p>
+      <p id="pitch" class="pitch-app">Keep your streak and play the archive in the app.</p>
       <a class="chunky" data-app-store href="/">Get it on the App Store</a>
     </div>
   </section>

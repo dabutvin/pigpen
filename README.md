@@ -1972,10 +1972,18 @@ card a held pen comes up with.
 - **What it sends.** *Share your score* sends words: the stars, the score, the ask and the day's
   address. The rainbow the app's postcard puts after a best pen's stars is left off, since beside
   a score it says exactly what the most is.
-- **The App Store link** is `APP_STORE` in `site/play/daily.js`, once, for the day it wants a
-  campaign token on the end of it. The front page has its own.
+- **What comes next.** Under a held pen on today's board, the wait until the visitor's own
+  midnight: *Next puzzle in 5h 12m*. On any other day's board, a link to today's instead.
+- **The App Store link** is built in `site/play/appstore.js` as a campaign link, so App Store
+  Connect can say what the page brings in. The campaign is `web-daily`, or `web-<source>` when the address ends
+  `?from=<source>` (letters, digits and hyphens, twenty at most), so a post on Reddit links to
+  `pigpen.app/daily?from=reddit`. The source goes on that link and nowhere else: it is not
+  kept, and *Share your score* leaves it off. The front page and the banner Safari draws have
+  links of their own, without a campaign.
+- **Who is offered the app.** An iPhone or iPad gets the button, a computer gets it with *for
+  iPhone* on the end, and Android gets a line saying the app is iPhone only and to play here.
 
-`rules.js`, `calendar.js` and `words.js` in `site/play/` know nothing about a page, and
+`rules.js`, `calendar.js`, `words.js` and `appstore.js` in `site/play/` know nothing about a page, and
 `WebTests/` runs them in Node with nothing to install. Every day's best wall is replayed through
 the rules and has to come to exactly its maximum, and the almanac has to match the app's line
 for line:

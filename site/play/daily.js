@@ -3,19 +3,14 @@
 // it; the way a go runs from the first piece to the verdict is `PuzzleGame` and `PuzzleView`.
 
 import { almanac } from './almanac.js';
-import { dayAsked, titleOf, today } from './calendar.js';
+import { appStoreLink, deviceOf } from './appstore.js';
+import { dayAfter, dayAsked, minutesToNext, titleOf, today } from './calendar.js';
 import { fieldPainter } from './field.js';
 import {
   WORTH, allowedFences, canFence, readLevel, release, scoreOf, verdict, victoryLap,
 } from './rules.js';
 import { keep, recall } from './store.js';
-import { headline, scored, shareText, starsSaid, tally } from './words.js';
-
-/**
- * The game on the App Store, and the only place this page writes it down. A campaign link out
- * of App Store Connect goes here whole, `?pt=…&ct=…&mt=8` and all.
- */
-const APP_STORE = 'https://apps.apple.com/app/id6798006772';
+import { headline, nextIn, scored, shareText, starsSaid, tally } from './words.js';
 
 const $ = (id) => document.getElementById(id);
 const wait = (milliseconds) => new Promise((done) => setTimeout(done, milliseconds));
@@ -26,12 +21,34 @@ function levelOn(day) {
   return line ? readLevel(line) : null;
 }
 
-for (const link of document.querySelectorAll('[data-app-store]')) link.href = APP_STORE;
+offerTheApp();
 
 const asked = dayAsked(window.location.pathname, new Date());
 const level = asked.standing === 'open' ? levelOn(asked.day) : null;
 if (level) play(level);
 else turnAway(asked);
+
+/** Points the App Store buttons at the store, or on Android says why there is none. */
+function offerTheApp() {
+  const device = deviceOf(navigator);
+  for (const link of document.querySelectorAll('[data-app-store]')) {
+    link.href = appStoreLink(window.location.search);
+    if (device === 'desktop') link.textContent += ' for iPhone';
+    if (device !== 'android') continue;
+
+    const instead = document.createElement('p');
+    // It stands in for the button, so it comes and goes by the button's name.
+    instead.id = link.id;
+    instead.className = 'iphone-only';
+    const here = document.createElement('a');
+    here.href = '/daily';
+    here.textContent = 'pigpen.app/daily';
+    instead.append('Pigpen’s app is iPhone only for now. Play here every day at ', here);
+    link.replaceWith(instead);
+  }
+  // Nor is there any use telling them what the app would do for them.
+  $('pitch').hidden = device === 'android';
+}
 
 /** What an address with no board behind it gets: a line saying why, and the way to today's. */
 function turnAway({ day, standing }) {
@@ -80,6 +97,7 @@ function play(level) {
   let score = null;
   let thrown = null;
   let frame = null;
+  let clock = null;
 
   // MARK: The board
 
@@ -438,6 +456,10 @@ function play(level) {
     $('bigger').hidden = isBest;
     $('shared').textContent = '';
     $('letter').hidden = true;
+    if (held) {
+      showNext();
+      clock = setInterval(showNext, 1000);
+    }
 
     $('building').hidden = true;
     card.hidden = false;
@@ -447,9 +469,25 @@ function play(level) {
     card.scrollIntoView({ block: 'nearest', behavior: stillness.matches ? 'auto' : 'smooth' });
   }
 
+  /**
+   * What there is to play after this one: the wait for it, or the way to it. It is asked again
+   * every second, so a card left up over midnight turns from the one into the other.
+   */
+  function showNext() {
+    const now = new Date();
+    const minutes = minutesToNext(level.date, now);
+    const waiting = minutes !== null;
+    const words = waiting ? nextIn(minutes) : '';
+    if ($('next-wait').textContent !== words) $('next-wait').textContent = words;
+    $('next-today').hidden = waiting;
+    // The book of days has a last page, and nothing is promised past it.
+    $('next').hidden = !levelOn(waiting ? dayAfter(level.date) : today(now));
+  }
+
   /** Fetches her back, with the fencing left up so a gap can be closed or a pen widened. */
   function resume() {
     phase = 'building';
+    clearInterval(clock);
     thrown = null;
     pig.style.transition = 'none';
     pig.style.transform = home;

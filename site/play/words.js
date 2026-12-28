@@ -27,6 +27,12 @@ export function tally(level, holding, best) {
   return `Holding ${holding}, best ${best}`;
 }
 
+/** The wait for the next puzzle: `Next puzzle in 5h 12m`, and `Next puzzle in 12m` at the last. */
+export function nextIn(minutes) {
+  const hours = Math.floor(minutes / 60);
+  return `Next puzzle in ${hours > 0 ? `${hours}h ` : ''}${minutes % 60}m`;
+}
+
 /**
  * What a friend is sent: the stars, the score, the ask, and the day's own address.
  *
