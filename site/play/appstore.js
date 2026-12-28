@@ -2,7 +2,7 @@
 //
 // The link is a campaign link, so App Store Connect can say how many downloads the web puzzle
 // brings and which post or postcard they came by. Apple does the counting, once somebody
-// follows it. Nothing here writes the source down or sends it anywhere of its own accord.
+// follows it. Nothing here writes the source down; `count.js` counts it with the visit.
 
 /**
  * The link as App Store Connect makes it, up to the campaign. `pt` is the provider token, which
