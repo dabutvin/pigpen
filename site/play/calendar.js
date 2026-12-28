@@ -54,6 +54,24 @@ export function dayBefore(day) {
   return new Date(asUTC(day).getTime() - 24 * HOUR).toISOString().slice(0, 10);
 }
 
+export function dayAfter(day) {
+  return new Date(asUTC(day).getTime() + 24 * HOUR).toISOString().slice(0, 10);
+}
+
+/**
+ * How many minutes a visitor who has finished `day` has to wait for the next puzzle, or null if
+ * there is no wait because today's is not the one they have played. That is an older board, and
+ * also one a friend further east sent early: midnight would only bring the same one round again.
+ *
+ * Midnight is asked of the visitor's own clock rather than counted as 24 hours from the last,
+ * so the nights the clocks change come out right. A minute begun counts as a minute to go.
+ */
+export function minutesToNext(day, now) {
+  if (day !== today(now)) return null;
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return Math.ceil((midnight - now) / (60 * 1000));
+}
+
 /**
  * What an address is asking for, as `{ day, standing }`:
  *

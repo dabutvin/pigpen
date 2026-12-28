@@ -4,7 +4,10 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 
-import { dayAsked, dayBefore, furthestDay, readDay, titleOf, today } from '../site/play/calendar.js';
+import {
+  dayAfter, dayAsked, dayBefore, furthestDay, minutesToNext, readDay, titleOf, today,
+} from '../site/play/calendar.js';
+import { nextIn } from '../site/play/words.js';
 
 const home = process.env.TZ;
 afterEach(() => {
@@ -67,6 +70,45 @@ test('the night the clocks change does not lose a day', () => {
   assert.equal(today(now), '2026-03-08');
   assert.equal(standing('2026-03-07', now), 'open');
   assert.equal(standing('2026-03-06', now), 'archive');
+});
+
+test('the wait for the next puzzle runs to the visitor’s own midnight', () => {
+  const now = new Date('2026-04-22T03:30:00Z');
+  for (const [zone, day, words] of [
+    ['America/New_York', '2026-04-21', 'Next puzzle in 30m'],
+    ['Europe/London', '2026-04-22', 'Next puzzle in 19h 30m'],
+    ['Asia/Kolkata', '2026-04-22', 'Next puzzle in 15h 0m'],
+  ]) {
+    process.env.TZ = zone;
+    assert.equal(nextIn(minutesToNext(day, now)), words, zone);
+  }
+});
+
+test('the wait is never nothing before midnight, and starts over after it', () => {
+  process.env.TZ = 'UTC';
+  assert.equal(minutesToNext('2026-04-22', new Date('2026-04-22T18:48:00Z')), 5 * 60 + 12);
+  assert.equal(minutesToNext('2026-04-22', new Date('2026-04-22T23:59:59.999Z')), 1);
+  assert.equal(minutesToNext('2026-04-22', new Date('2026-04-23T00:00:00Z')), null);
+  assert.equal(minutesToNext('2026-04-23', new Date('2026-04-23T00:00:00Z')), 24 * 60);
+});
+
+test('the wait is an hour out on the days the clocks change, because the day is', () => {
+  process.env.TZ = 'America/New_York';
+  assert.equal(minutesToNext('2026-03-08', new Date('2026-03-08T05:00:00Z')), 23 * 60);
+  assert.equal(minutesToNext('2026-11-01', new Date('2026-11-01T04:00:00Z')), 25 * 60);
+});
+
+test('there is no wait after any board but today’s, older or sent early from the east', () => {
+  process.env.TZ = 'America/New_York';
+  const now = new Date('2026-04-22T00:00:00Z');
+  assert.equal(minutesToNext('2026-04-20', now), null);
+  assert.equal(minutesToNext('2026-04-22', now), null);
+});
+
+test('tomorrow goes on over the ends of months, years and Februaries', () => {
+  assert.equal(dayAfter('2026-04-30'), '2026-05-01');
+  assert.equal(dayAfter('2026-12-31'), '2027-01-01');
+  assert.equal(dayAfter('2028-02-28'), '2028-02-29');
 });
 
 // The same addresses `DayLinkTests` puts to the app.

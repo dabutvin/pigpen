@@ -378,6 +378,8 @@
 .staying .chunky { margin: 0; }
 
 #shared,
+#next,
+.iphone-only,
 .pitch-app {
   margin: 12px 0 0;
   font-size: 0.95rem;
@@ -386,6 +388,17 @@
 }
 
 #shared:empty { display: none; }
+
+#next {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* On its own line, so it can be as tall as a finger without crowding anything. */
+#next a {
+  display: inline-block;
+  padding: 10px 14px;
+}
 
 #letter {
   width: 100%;
