@@ -28,6 +28,7 @@ test('today is the day on the visitor’s own wall', () => {
     process.env.TZ = zone;
     assert.equal(today(now), day, zone);
     assert.deepEqual(dayAsked('/daily', now), { day, standing: 'open' }, zone);
+    assert.deepEqual(dayAsked('/today', now), { day, standing: 'open' }, zone);
   }
 });
 
