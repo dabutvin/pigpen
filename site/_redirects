@@ -5,3 +5,7 @@
 /day/*  /daily.html  200
 # The same page with no day in the address, which is today's board wherever it is opened.
 /daily  /daily.html  200
+# The App Store event's link. A phone with the game on it opens the game, which reads no day in
+# the address and stays on its title screen, with today's puzzle a tap away. Anywhere else it is
+# today's board in the browser.
+/today  /daily.html  200

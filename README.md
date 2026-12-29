@@ -1839,7 +1839,7 @@ there is no state anywhere else to keep in step with it.
 | File | Serves | Is |
 |---|---|---|
 | `index.html` | `pigpen.app` | The front page, for somebody who has not played it: what the game is, how a pen is scored, and what is in it |
-| `daily.html` | `pigpen.app/daily`, `pigpen.app/day/<date>` | The daily puzzle, played in the browser — see [The puzzle on the web](#the-puzzle-on-the-web) |
+| `daily.html` | `pigpen.app/daily`, `pigpen.app/today`, `pigpen.app/day/<date>` | The daily puzzle, played in the browser — see [The puzzle on the web](#the-puzzle-on-the-web) |
 | `play/` | `pigpen.app/play/…` | What that page is made of: its rules, its painter, its words, its styles, and its copy of the almanac |
 | `support.html` | `pigpen.app/support.html` | The support page: the common questions the settings sheet raises, and the address that reaches a person |
 | `privacy.html` | `pigpen.app/privacy.html` | The policy: what is kept on the phone, what the counting sends, and what the game never asks for |
@@ -1847,7 +1847,7 @@ there is no state anywhere else to keep in step with it.
 | `404.html` | Whatever the host points at it | Somewhere to land other than the host's own grey page |
 | `.well-known/apple-app-site-association` | `pigpen.app/.well-known/apple-app-site-association` | The site vouching for the app, so a day's address opens the game rather than the page — see [A link into the app](#a-link-into-the-app) |
 | `_headers` | Netlify reads it | Serves that file as JSON, which is the only way Apple will read it |
-| `_redirects` | Netlify reads it | Serves `daily.html` at `/daily` and at every `/day/<date>`, with the address left as it is |
+| `_redirects` | Netlify reads it | Serves `daily.html` at `/daily`, at `/today` and at every `/day/<date>`, with the address left as it is |
 | `img/` | `pigpen.app/img/…` | The two shots on the front page, cut down from a run of the **App Store Assets** workflow; `daily-card.png`, the picture a chat draws for a link to the daily puzzle; and the wordmark above them — `wordmark.png`, which `Tools/generate_wordmark.py` draws from the same numbers the title screen's own sticker is built from |
 
 The front page is the marketing URL and the other two are the ones on the app's information
@@ -1897,6 +1897,10 @@ agreeing with each other:
   build with nothing to do. A [stored certificate](#one-stored-certificate) made before this
   was here has a profile without it, and the archive fails at signing with a message naming
   the entitlement: re-run **Signing Setup** → `create` once.
+
+`pigpen.app/today` is claimed the same way, for the App Store event's button. It names no day,
+so the game opens on its title screen, with today's puzzle a tap away; without the game it is
+today's board in the browser.
 
 `site/_redirects` serves the daily puzzle's page at `/day/*` for anybody without the app. It is
 a rewrite rather than a redirect, so the day stays in the address for the page to read, and a

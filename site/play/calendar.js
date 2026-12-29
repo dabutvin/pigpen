@@ -83,7 +83,7 @@ export function minutesToNext(day, now) {
  * Whether the almanac has a board for the day is a separate question, asked by the page.
  */
 export function dayAsked(path, now) {
-  if (/^\/daily(\.html)?\/?$/.test(path)) return { day: today(now), standing: 'open' };
+  if (/^\/(daily(\.html)?|today)\/?$/.test(path)) return { day: today(now), standing: 'open' };
 
   const asked = /^\/day\/([^/]+)\/?$/.exec(path);
   const day = asked && readDay(asked[1]);
