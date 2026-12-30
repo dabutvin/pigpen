@@ -293,6 +293,11 @@ final class RatingPrompt {
     private(set) var askedOn: Date?
     /// Whether the one early ask a week of mornings earns has been spent.
     private(set) var hasAskedOnAWeek: Bool
+    /// Whether the last look found a moment and no window to ask in, which is what a cold
+    /// launch usually is. The title screen looks again once the game is in front of the player,
+    /// since somebody who only ever opens it, plays the day and puts it away never brings that
+    /// screen up any other way, and would otherwise never be asked at all.
+    private(set) var isWaitingForAWindow = false
 
     private let store: any RatingStore
     private let reviews: any ReviewRequester
@@ -367,9 +372,11 @@ final class RatingPrompt {
     ///
     /// The one exception is a prompt there was no window to raise in, which is a phone still
     /// drawing the screen rather than a player who has been asked. Nothing is written down for
-    /// that, so the moment is still there on the next visit.
+    /// that, so the moment is still there to be looked at again — see `isWaitingForAWindow`.
     @discardableResult
     func look(at standing: RatingStanding, now: Date = Date()) -> RatingMoment? {
+        isWaitingForAWindow = false
+
         // Nothing written down means nobody has looked yet. Whatever the player has to show
         // for themselves arrived before the game was watching — a reinstall, a restore, or an
         // update from a version that did not keep this — and none of that is a moment.
@@ -391,7 +398,10 @@ final class RatingPrompt {
             return nil
         }
 
-        guard ask(now: now) else { return nil }
+        guard ask(now: now) else {
+            isWaitingForAWindow = true
+            return nil
+        }
         if isEarly {
             hasAskedOnAWeek = true
             store.save(hasAskedOnAWeek: true)
