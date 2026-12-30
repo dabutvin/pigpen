@@ -305,8 +305,17 @@ struct TitleScreenView: View {
         // player had up when the phone went in a pocket — and so still hears the game being
         // put down.
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .background else { return }
-            keepTheRemindersTrueOnTheWayOut()
+            switch phase {
+            case .background:
+                keepTheRemindersTrueOnTheWayOut()
+            case .active:
+                // A cold launch looks before there is a window to ask in. Only a look that came
+                // to that is taken again, so the reminder's offer keeps its first refusal and
+                // coming back to the game is not a moment of its own.
+                if rating.isWaitingForAWindow { askForARatingIfItIsDue() }
+            default:
+                break
+            }
         }
         // The walkthrough asked for from the settings drawer, once the drawer is shut.
         .onChange(of: showsSettings) { _, isUp in

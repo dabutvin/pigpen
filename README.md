@@ -1787,7 +1787,8 @@ never in its own words.
   is spent, or Apple simply decides not to — and says nothing either way. A game that waited to
   hear back before writing anything down would ask again on the next high point, and the one
   after that, on the strength of never having seen a thing. Only an ask with no window to be
-  made in, on a phone still drawing the screen, is not one: that moment is kept for next time.
+  made in, on a phone still drawing the screen, is not one: the title screen
+  looks again as soon as the game is in front of the player.
 - **But once, sooner, on a week of mornings.** About half of the asks went out within a day of
   a player's first launch, so the players who stayed had nearly all been asked before they had
   much to say, and then left alone for four months. A run of seven days or more may ask again
